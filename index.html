@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>모바일 프로 컨설턴트 - 휴대폰 매장 전용 플래너</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 폰트: Pretendard -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    
+    <style>
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: #f8fafc; /* 깔끔한 슬레이트 화이트 배경 */
+            color: #334155;
+        }
+        
+        /* 부드러운 그림자 효과 */
+        .soft-shadow {
+            box-shadow: 0 10px 40px -10px rgba(0,0,0,0.08);
+        }
+
+        /* 모달 애니메이션 */
+        .modal-enter {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        .modal-enter-active {
+            opacity: 1;
+            transform: scale(1);
+            transition: opacity 300ms ease-out, transform 300ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen relative">
+
+    <header class="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-md z-40 border-b border-slate-200/50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <!-- 로고 영역 -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 bg-blue-600 rounded-xl flex items-center justify-center font-black text-white text-lg group-hover:-rotate-6 transition-transform shadow-md shadow-blue-600/20">
+                    M
+                </div>
+                <span class="font-bold text-xl tracking-tight text-slate-800">모바일 프로</span>
+            </a>
+            
+            <!-- 메뉴 영역 -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-slate-500">
+                <a href="#features" class="hover:text-blue-600 transition-colors">핵심 차별점</a>
+                <a href="#details" class="hover:text-blue-600 transition-colors">상세 기능</a>
+                <a href="#download" class="hover:text-blue-600 transition-colors">다운로드</a>
+            </nav>
+
+            <!-- 로그인/회원가입 버튼 영역 -->
+            <div class="flex items-center gap-3">
+                <div id="user-menu" class="hidden items-center gap-4">
+                    <span id="user-greeting" class="text-sm font-bold text-slate-700"></span>
+                    <button onclick="handleLogout()" class="text-sm text-slate-500 hover:text-slate-800 font-medium transition-colors">로그아웃</button>
+                </div>
+                <button id="auth-btn" onclick="openAuthModal()" class="bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold px-5 py-2.5 rounded-full transition-all shadow-sm active:scale-95">
+                    로그인
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 pt-24">
+        <section class="max-w-6xl mx-auto px-6 pt-12 pb-24 flex flex-col-reverse md:flex-row items-center gap-12">
+            <!-- 텍스트 영역 -->
+            <div class="flex-1 text-center md:text-left">
+                <div class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full mb-6 border border-blue-200">
+                    🚀 20년 현장 노하우의 결정체
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-5xl font-extrabold text-slate-800 leading-tight mb-6 tracking-tight">
+                    단 한 장으로 끝내는<br>
+                    <span class="text-blue-600 relative">
+                        완벽한 고객 맞춤 컨설팅
+                        <svg class="absolute w-full h-3 -bottom-1 left-0 text-blue-300 -z-10 opacity-70" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="8" fill="none"/></svg>
+                    </span>
+                </h1>
+                <p class="text-lg text-slate-500 mb-10 max-w-xl mx-auto md:mx-0 leading-relaxed">
+                    SKT, KT, LGU+ 요금제부터 단말기 스펙, 결합·카드 할인까지.<br>
+                    실제 매장 영업 20년 경력의 현장 전문가가 휴대폰 매장을 위해 직접 설계한 가장 직관적이고 강력한 플래너입니다.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start">
+                    <a href="#download" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold text-lg px-8 py-4 rounded-2xl shadow-lg shadow-blue-600/30 transition-transform hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                        PC버전 무료 다운로드
+                    </a>
+                    <button onclick="openAuthModal()" class="w-full sm:w-auto bg-white hover:bg-slate-50 text-slate-700 font-bold text-lg px-8 py-4 rounded-2xl border border-slate-200 transition-colors active:scale-95">
+                        매장 라이선스 등록
+                    </button>
+                </div>
+                <p class="text-sm text-slate-400 mt-4">Windows 10/11 전용 독립형(Local) 프로그램</p>
+            </div>
+            
+            <!-- 목업 이미지 영역 -->
+            <div class="flex-1 w-full max-w-lg relative">
+                <!-- 장식용 배경 요소 -->
+                <div class="absolute inset-0 bg-gradient-to-tr from-blue-200 to-indigo-100 rounded-[3rem] rotate-3 scale-105 -z-10 blur-lg opacity-60"></div>
+                <!-- 실제 앱 스크린샷 (대체 이미지) -->
+                <div class="bg-white p-2 rounded-3xl soft-shadow border border-slate-100 relative z-10 overflow-hidden group">
+                    <img src="https://placehold.co/800x600/1e293b/60a5fa?text=Mobile+Pro+Consultant\nAll-in-One+Dashboard" alt="프로그램 스크린샷" class="rounded-2xl w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="bg-white py-24 border-y border-slate-100">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold text-slate-800 mb-4">기존 프로그램의 답답함, 완벽하게 해결했습니다.</h2>
+                    <p class="text-slate-500">매장 원장님들이 진정으로 원하던 4가지 핵심 차별점</p>
+                </div>
+                
+                <!-- 2x2 그리드 배열로 변경하여 긴 텍스트 수용 -->
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- 기능 1 -->
+                    <div class="bg-slate-50 p-10 rounded-3xl border border-slate-100 hover:border-blue-300 hover:shadow-md transition-all group">
+                        <div class="w-14 h-14 bg-blue-600 rounded-2xl flex items-center justify-center soft-shadow mb-6 text-2xl group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                            📊
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4">한눈에 들어오는 1장 컨설팅</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            통신 3사의 복잡한 요금제, 단말기 출고가와 공시지원금, 결합/복지/카드 할인 혜택을 <strong>단 한 장의 화면에 직관적이고 깔끔하게</strong> 담았습니다. 여러 창을 띄울 필요 없이 빠르고 정확한 상담이 가능하며, 상품별 상세 설명도 원클릭으로 제공합니다.
+                        </p>
+                    </div>
+                    
+                    <!-- 기능 2 -->
+                    <div class="bg-slate-50 p-10 rounded-3xl border border-slate-100 hover:border-blue-300 hover:shadow-md transition-all group">
+                        <div class="w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center soft-shadow mb-6 text-2xl group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                            👑
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4">20년 현장 전문가의 맞춤 설계</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            실제 매장 영업을 20년간 해온 현장 전문가가 직접 기획하고 제작했습니다. 탁상공론식 기능이 아닌, 매장에서 <strong>필수로 유치해야 하는 구독 및 부가서비스</strong>까지 고객에게 자연스럽게 권유하고 컨설팅할 수 있는 실전 최적화 로직이 탑재되어 있습니다.
+                        </p>
+                    </div>
+                    
+                    <!-- 기능 3 -->
+                    <div class="bg-slate-50 p-10 rounded-3xl border border-slate-100 hover:border-blue-300 hover:shadow-md transition-all group">
+                        <div class="w-14 h-14 bg-emerald-500 rounded-2xl flex items-center justify-center soft-shadow mb-6 text-2xl group-hover:scale-110 group-hover:-rotate-3 transition-transform">
+                            ⚡
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4">서버 장애 없는 독립(Local) 구동</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            불안정한 웹 서버 접속 방식(웹 브라우저)이 아닙니다. 매장 PC에 직접 설치되어 구동되는 독립형 프로그램으로, <strong>예고 없는 중앙 서버 점검이나 인터넷 장애로 인해 피 같은 영업 흐름이 끊길 걱정이 0%</strong>입니다. 언제나 쾌적하게 작동합니다.
+                        </p>
+                    </div>
+                    
+                    <!-- 기능 4 -->
+                    <div class="bg-slate-50 p-10 rounded-3xl border border-slate-100 hover:border-blue-300 hover:shadow-md transition-all group">
+                        <div class="w-14 h-14 bg-slate-800 rounded-2xl flex items-center justify-center soft-shadow mb-6 text-2xl group-hover:scale-110 group-hover:-rotate-3 transition-transform">
+                            🔒
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4">완벽한 고객 정보 보안 (Off-grid)</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            컨설팅에 사용된 <strong>모든 고객의 민감한 상담 기록과 매장 데이터는 외부 서버로 절대 전송되지 않습니다.</strong> 오직 원장님의 매장 PC 내부에만 안전하게 암호화되어 저장되므로, 해킹이나 정보 유출의 위험으로부터 완벽하게 자유롭습니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="download" class="py-32 relative overflow-hidden">
+            <!-- 배경 데코레이션 -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-full bg-blue-500/10 blur-[100px] rounded-full -z-10"></div>
+            
+            <div class="max-w-4xl mx-auto px-6 text-center">
+                <h2 class="text-4xl font-extrabold text-slate-800 mb-6">최고의 컨설팅을 지금 시작하세요</h2>
+                <p class="text-lg text-slate-500 mb-10">설치 파일(.exe)을 다운로드하고, 매장의 매출과 고객 만족도를 동시에 높여보세요.</p>
+                
+                <div class="bg-white p-8 rounded-3xl soft-shadow border border-slate-100 max-w-lg mx-auto">
+                    <div class="flex items-center justify-between mb-6 pb-6 border-b border-slate-100">
+                        <div class="text-left">
+                            <h4 class="font-bold text-slate-800 text-lg">Windows PC 전용</h4>
+                            <p class="text-sm text-slate-400">버전 1.0.0 (최신)</p>
+                        </div>
+                        <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                            로컬 보안 구동
+                        </span>
+                    </div>
+                    <button onclick="handleDownload()" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold text-lg px-8 py-4 rounded-xl transition-transform active:scale-95 flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                        MobilePro_Setup_v1.0.0.exe 다운로드
+                    </button>
+                    <p class="text-xs text-slate-400 mt-4 text-left leading-relaxed">
+                        * 프로그램 내 데이터는 모두 PC에 저장되므로, PC 교체 시 데이터 백업 기능을 이용해주세요.<br>
+                        * Windows Defender 경고 시 <strong>'추가 정보' > '실행'</strong>을 클릭하시면 안전하게 설치됩니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 text-center">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="w-10 h-10 bg-slate-800 text-slate-300 rounded-lg mx-auto flex items-center justify-center font-black mb-4">M</div>
+            <p class="mb-4">모바일 프로 컨설턴트 © 2026. All rights reserved.</p>
+            <div class="flex justify-center gap-6 text-sm">
+                <a href="#" class="hover:text-white transition-colors">이용약관</a>
+                <a href="#" class="hover:text-white transition-colors">개인정보처리방침</a>
+                <a href="#" class="hover:text-white transition-colors">라이선스 문의</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="auth-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+        <!-- 배경 어둡게 -->
+        <div id="auth-backdrop" class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm cursor-pointer" onclick="closeAuthModal()"></div>
+        
+        <!-- 모달 컨텐츠 -->
+        <div id="auth-content" class="bg-white w-full max-w-md mx-4 p-8 rounded-[2rem] soft-shadow relative z-10 modal-enter">
+            <!-- 닫기 버튼 -->
+            <button onclick="closeAuthModal()" class="absolute top-6 right-6 text-slate-400 hover:text-slate-700 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+            
+            <div class="text-center mb-8">
+                <div class="w-12 h-12 bg-blue-600 rounded-xl mx-auto flex items-center justify-center font-black text-white text-xl mb-4 shadow-lg shadow-blue-600/20">M</div>
+                <h2 id="modal-title" class="text-2xl font-bold text-slate-800">라이선스 로그인</h2>
+                <p id="modal-subtitle" class="text-slate-500 mt-2">부여받은 매장 계정으로 로그인해주세요.</p>
+            </div>
+
+            <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+                <!-- 이름/상호 입력란 (가입/등록 시에만 표시) -->
+                <div id="name-field" class="hidden">
+                    <label class="block text-sm font-bold text-slate-700 mb-1 pl-1">매장명 (또는 원장님 성함)</label>
+                    <input type="text" id="auth-name" placeholder="제일통신" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1 pl-1">이메일 계정</label>
+                    <input type="email" id="auth-email" required placeholder="store@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1 pl-1">비밀번호</label>
+                    <input type="password" id="auth-password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                </div>
+
+                <p id="auth-error" class="text-red-500 text-sm font-bold pl-1 hidden"></p>
+
+                <button type="submit" id="auth-submit-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl transition-transform active:scale-95 shadow-md mt-2">
+                    로그인
+                </button>
+            </form>
+
+            <div class="mt-6 text-center text-sm text-slate-500">
+                <span id="auth-switch-text">아직 계정이 없으신가요?</span>
+                <button onclick="toggleAuthMode()" id="auth-switch-btn" class="font-bold text-slate-800 hover:text-blue-600 underline underline-offset-4 ml-1 transition-colors">
+                    무료 체험 등록하기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM 요소
+        const modal = document.getElementById('auth-modal');
+        const modalContent = document.getElementById('auth-content');
+        const modalTitle = document.getElementById('modal-title');
+        const modalSubtitle = document.getElementById('modal-subtitle');
+        const nameField = document.getElementById('name-field');
+        const nameInput = document.getElementById('auth-name');
+        const emailInput = document.getElementById('auth-email');
+        const passwordInput = document.getElementById('auth-password');
+        const submitBtn = document.getElementById('auth-submit-btn');
+        const switchText = document.getElementById('auth-switch-text');
+        const switchBtn = document.getElementById('auth-switch-btn');
+        const errorMsg = document.getElementById('auth-error');
+        
+        const authBtnNav = document.getElementById('auth-btn');
+        const userMenuNav = document.getElementById('user-menu');
+        const userGreeting = document.getElementById('user-greeting');
+
+        // 상태 변수
+        let isLoginMode = true;
+        let currentUser = null;
+        
+        // 가짜 데이터베이스 (시뮬레이터용)
+        const fakeDB = [];
+
+        // 모달 열기
+        function openAuthModal() {
+            modal.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                modalContent.classList.add('modal-enter-active');
+            });
+        }
+
+        // 모달 닫기
+        function closeAuthModal() {
+            modalContent.classList.remove('modal-enter-active');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                resetForm();
+            }, 300);
+        }
+
+        // 폼 초기화
+        function resetForm() {
+            emailInput.value = '';
+            passwordInput.value = '';
+            nameInput.value = '';
+            errorMsg.classList.add('hidden');
+            if (!isLoginMode) toggleAuthMode(); // 항상 로그인 모드로 초기화
+        }
+
+        // 로그인 <-> 회원가입 모드 전환
+        function toggleAuthMode() {
+            isLoginMode = !isLoginMode;
+            errorMsg.classList.add('hidden');
+            
+            if (isLoginMode) {
+                modalTitle.innerText = '라이선스 로그인';
+                modalSubtitle.innerText = '부여받은 매장 계정으로 로그인해주세요.';
+                nameField.classList.add('hidden');
+                nameInput.removeAttribute('required');
+                submitBtn.innerText = '로그인';
+                switchText.innerText = '아직 계정이 없으신가요?';
+                switchBtn.innerText = '무료 체험 등록하기';
+            } else {
+                modalTitle.innerText = '무료 체험 등록';
+                modalSubtitle.innerText = '간단한 매장 정보만 입력하고 바로 시작하세요.';
+                nameField.classList.remove('hidden');
+                nameInput.setAttribute('required', 'true');
+                submitBtn.innerText = '등록 완료하기';
+                switchText.innerText = '이미 계정이 있으신가요?';
+                switchBtn.innerText = '로그인하기';
+            }
+        }
+
+        // 폼 제출 처리 (로그인 및 회원가입 로직)
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+            const name = nameInput.value.trim();
+
+            if (isLoginMode) {
+                // 로그인 처리
+                const user = fakeDB.find(u => u.email === email && u.password === password);
+                if (user) {
+                    loginSuccess(user);
+                } else {
+                    showError('이메일 또는 비밀번호가 올바르지 않습니다.');
+                }
+            } else {
+                // 회원가입 처리
+                const exists = fakeDB.find(u => u.email === email);
+                if (exists) {
+                    showError('이미 등록된 이메일입니다.');
+                } else {
+                    const newUser = { email, password, name };
+                    fakeDB.push(newUser);
+                    alert('등록이 완료되었습니다! 발급된 계정으로 자동 로그인됩니다.');
+                    loginSuccess(newUser);
+                }
+            }
+        }
+
+        function showError(msg) {
+            errorMsg.innerText = msg;
+            errorMsg.classList.remove('hidden');
+        }
+
+        // 로그인 성공 시 UI 변경
+        function loginSuccess(user) {
+            currentUser = user;
+            closeAuthModal();
+            
+            // 네비게이션 바 UI 변경
+            authBtnNav.classList.add('hidden');
+            userMenuNav.classList.remove('hidden');
+            userMenuNav.classList.add('flex');
+            
+            const displayName = user.name || user.email.split('@')[0];
+            userGreeting.innerText = `🏢 ${displayName}님`;
+        }
+
+        // 로그아웃 처리
+        function handleLogout() {
+            currentUser = null;
+            // 네비게이션 바 UI 원상복구
+            authBtnNav.classList.remove('hidden');
+            userMenuNav.classList.add('hidden');
+            userMenuNav.classList.remove('flex');
+            alert('로그아웃 되었습니다.');
+        }
+
+        // 다운로드 버튼 클릭 처리
+        function handleDownload() {
+            alert('PC버전 다운로드가 시작됩니다.\n(안전한 로컬 전용 인스톨러입니다.)');
+        }
+    </script>
+</body>
+</html>
