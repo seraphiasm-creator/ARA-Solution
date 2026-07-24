@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth loading-fonts">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>핵심 차별점 - ARA Planner</title>
+    <link rel="icon" type="image/png" href="assets/ara-planner-icon.png">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=optional">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        html.loading-fonts body { visibility: hidden; }
+        html:not(.loading-fonts) body { visibility: visible; }
+
+        body {
+            font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            color: #334155;
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(ellipse 80% 50% at 10% -10%, rgba(37, 99, 235, 0.09), transparent 55%),
+                radial-gradient(ellipse 60% 40% at 100% 0%, rgba(14, 165, 233, 0.07), transparent 50%),
+                linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+            background-attachment: fixed;
+        }
+
+        .brand-name {
+            font-family: 'Outfit', 'Pretendard', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            line-height: 1.75rem;
+            letter-spacing: -0.03em;
+        }
+
+        .nav-link {
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            line-height: 1.25rem;
+            letter-spacing: 0;
+            color: #64748b;
+        }
+
+        .nav-link:hover {
+            color: #2563eb;
+        }
+
+        .nav-link.is-selected {
+            color: #2563eb;
+        }
+
+        .nav-link.is-selected:hover {
+            color: #1d4ed8;
+        }
+
+        .nav-download-btn {
+            background-color: #2563eb;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+            padding: 0.625rem 1.25rem;
+            border-radius: 9999px;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.45);
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+
+        .nav-download-btn:hover {
+            background-color: #1d4ed8;
+            color: #fff;
+        }
+
+        .soft-shadow {
+            box-shadow:
+                0 1px 2px rgba(15, 23, 42, 0.04),
+                0 12px 40px -12px rgba(15, 23, 42, 0.12);
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(16px) saturate(1.4);
+            -webkit-backdrop-filter: blur(16px) saturate(1.4);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+        }
+
+        .feature-media {
+            position: relative;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            background: #0f172a;
+            transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 400ms ease;
+        }
+
+        .feature-media:hover {
+            transform: translateY(-4px);
+            box-shadow:
+                0 4px 8px rgba(15, 23, 42, 0.06),
+                0 28px 56px -20px rgba(15, 23, 42, 0.22);
+        }
+
+        .feature-check {
+            background: linear-gradient(145deg, #3b82f6, #1d4ed8);
+            box-shadow: 0 4px 10px -4px rgba(37, 99, 235, 0.55);
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #2563eb;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+            .feature-media {
+                transition: none;
+            }
+        }
+    </style>
+    <script>
+        (function () {
+            function ready() { document.documentElement.classList.remove('loading-fonts'); }
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(ready);
+            }
+            setTimeout(ready, 150);
+        })();
+    </script>
+</head>
+<body class="antialiased flex flex-col min-h-screen relative">
+
+    <header class="fixed top-0 left-0 right-0 glass-header z-40">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <img src="assets/ara-planner-icon.png" alt="ARA Planner" class="w-14 h-14 object-contain">
+                <span class="brand-name text-slate-900">ARA Planner</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-2 text-slate-500">
+                <a href="strongpoint.html" class="nav-link is-selected">핵심 차별점</a>
+                <a href="pricing.html" class="nav-link">요금제</a>
+                <a href="index.html#community" class="nav-link">커뮤니티</a>
+                <a href="support.html" class="nav-link">문의</a>
+            </nav>
+
+            <a href="download.html" class="nav-download-btn">다운로드</a>
+        </div>
+    </header>
+
+    <main class="flex-1 pt-16">
+        <section class="bg-white/80 backdrop-blur-[2px] py-24 border-y border-slate-200/60">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="text-center mb-20 reveal">
+                    <p class="section-label mb-4">Features</p>
+                    <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4 tracking-tight">혹시 <span class="text-blue-600">이런 경험</span> 있으시죠?</h1>
+                    <p class="text-slate-500 text-lg">휴대폰 상담사라면 누구나 겪는 문제, 아라플래너가 해결합니다</p>
+                </div>
+
+                <div class="space-y-28">
+                    <!-- 기능 1 -->
+                    <div class="flex flex-col md:flex-row items-center gap-12 md:gap-16 reveal">
+                        <div class="flex-1 w-full">
+                            <p class="text-slate-500 text-lg mb-4 leading-relaxed">“컨설팅을 하면서도, 설명을 하면서도 한 눈에 알아보기 힘드셨죠?”</p>
+                            <h2 class="text-3xl md:text-4xl font-bold text-blue-600 mb-8 leading-snug tracking-tight">한 눈에 들어오는 컨설팅 화면</h2>
+                            <ul class="space-y-4 mb-8">
+                                <li class="flex items-center gap-3 text-slate-700">
+                                    <span class="feature-check w-6 h-6 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>
+                                    꼭 필요한 정보만 보기 편하게 한 페이지로 정리
+                                </li>
+                                <li class="flex items-center gap-3 text-slate-700">
+                                    <span class="feature-check w-6 h-6 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>
+                                    개통 조건 요금과, 실제 사용 요금을 한 눈에 직관적으로 비교
+                                </li>
+                                <li class="flex items-center gap-3 text-slate-700">
+                                    <span class="feature-check w-6 h-6 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>
+                                    통화,데이터 제공량 뿐 아니라 구독,추가혜택까지 알기 쉽게 표시
+                                </li>
+                            </ul>
+                            <a href="download.html" class="inline-flex items-center gap-1.5 text-blue-600 font-semibold hover:text-blue-700 transition-colors group/link">1장 컨설팅 자세히 보기 <span aria-hidden="true" class="transition-transform group-hover/link:translate-x-0.5">&gt;</span></a>
+                        </div>
+                        <div class="flex-1 w-full">
+                            <div class="feature-media soft-shadow">
+                                <img src="https://placehold.co/800x560/1e293b/60a5fa?text=1-Page+Consulting" alt="1장 컨설팅 화면" class="w-full h-auto object-cover">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 기능 2 -->
+                    <div class="flex flex-col md:flex-row-reverse items-center gap-12 md:gap-16 reveal">
+                        <div class="flex-1 w-full">
+                            <p class="text-slate-500 text-lg mb-4 leading-relaxed">“고객에게 꼭 맞는 요금제,할인,구독 조합을 추천하기 어렵지 않으셨나요?”</p>
+                            <h2 class="text-3xl md:text-4xl font-bold text-blue-600 mb-8 leading-snug tracking-tight">통신요금플랜 고객맞춤 설계</h2>
+                            <ul class="space-y-4 mb-8">
+                                <li class="flex items-center gap-3 text-slate-700">
+                                    <span class="feature-check w-6 h-6 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>
+                                    나이,사용량,선호구독서비스를 기반으로 요금절약 꿀 조합 추천
+                                </li>
+                                <li class="flex items-center gap-3 text-slate-700">
+                                    <span class="feature-check w-6 h-6 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>
+                                    현재 통신사와 요금제, 할인을 기반으로 최적의 프로그램 추천
+                                </li>
+                                <li class="flex items-center gap-3 text-slate-700">
+                                    <span class="feature-check w-6 h-6 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>
+                                    일일이 상담사가 찾지 않아도 플래너가 자동 추천
+                                </li>
+                            </ul>
+                            <a href="download.html" class="inline-flex items-center gap-1.5 text-blue-600 font-semibold hover:text-blue-700 transition-colors group/link">현장 맞춤 설계 자세히 보기 <span aria-hidden="true" class="transition-transform group-hover/link:translate-x-0.5">&gt;</span></a>
+                        </div>
+                        <div class="flex-1 w-full">
+                            <div class="feature-media soft-shadow">
+                                <img src="https://placehold.co/800x560/1e293b/818cf8?text=Field+Expert+Design" alt="현장 맞춤 설계 화면" class="w-full h-auto object-cover">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 기능 3 -->
+                    <div class="flex flex-col md:flex-row items-center gap-12 md:gap-16 reveal">
+                        <div class="flex-1 w-full">
+                            <p class="text-slate-500 text-lg mb-4 leading-relaxed">“상담 해야하는데, 서버오류,인터넷장애로 사용이 안되는 경우 있으시죠?”</p>
+                            <h2 class="text-3xl md:text-4xl font-bold text-blue-600 mb-8 leading-snug tracking-tight">서버 장애 없는 독립(Local) 구동</h2>
+                            <ul class="space-y-4 mb-8">
+                                <li class="flex items-center gap-3 text-slate-700">
+                                    <span class="feature-check w-6 h-6 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>
+                                    웹 브라우저가 아닌 매장 PC 직접 설치형
+                                </li>
+                                <li class="flex items-center gap-3 text-slate-700">
+                                    <span class="feature-check w-6 h-6 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>
+                                    중앙 서버 점검·인터넷 장애에도 상담 중단 없음
+                                </li>
+                                <li class="flex items-center gap-3 text-slate-700">
+                                    <span class="feature-check w-6 h-6 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>
+                                    언제나 쾌적하게 작동하는 독립 실행 환경
+                                </li>
+                            </ul>
+                            <a href="download.html" class="inline-flex items-center gap-1.5 text-blue-600 font-semibold hover:text-blue-700 transition-colors group/link">로컬 구동 자세히 보기 <span aria-hidden="true" class="transition-transform group-hover/link:translate-x-0.5">&gt;</span></a>
+                        </div>
+                        <div class="flex-1 w-full">
+                            <div class="feature-media soft-shadow">
+                                <img src="https://placehold.co/800x560/1e293b/34d399?text=Local+Offline+App" alt="로컬 독립 구동 화면" class="w-full h-auto object-cover">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 기능 4 -->
+                    <div class="flex flex-col md:flex-row-reverse items-center gap-12 md:gap-16 reveal">
+                        <div class="flex-1 w-full">
+                            <p class="text-slate-500 text-lg mb-4 leading-relaxed">“필요한 양식을 일일이 찾아서 출력하기 번거롭지 않으셨나요?”</p>
+                            <h2 class="text-3xl md:text-4xl font-bold text-blue-600 mb-8 leading-snug tracking-tight">양식지 자료실, 자동 서식지 작성기능</h2>
+                            <ul class="space-y-4 mb-8">
+                                <li class="flex items-center gap-3 text-slate-700">
+                                    <span class="feature-check w-6 h-6 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>
+                                    번거로운 과정 없이 상담내용 바로 계약서 자동작성
+                                </li>
+                                <li class="flex items-center gap-3 text-slate-700">
+                                    <span class="feature-check w-6 h-6 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>
+                                    미리보기로 간편하게 출력범위 설정
+                                </li>
+                                <li class="flex items-center gap-3 text-slate-700">
+                                    <span class="feature-check w-6 h-6 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>
+                                    통신사별 양식함 일일이 찾을 필요없는 양식지 통합 자료실
+                                </li>
+                            </ul>
+                            <a href="download.html" class="inline-flex items-center gap-1.5 text-blue-600 font-semibold hover:text-blue-700 transition-colors group/link">양식지 통합 자료실 자세히 보기 <span aria-hidden="true" class="transition-transform group-hover/link:translate-x-0.5">&gt;</span></a>
+                        </div>
+                        <div class="flex-1 w-full">
+                            <div class="feature-media soft-shadow">
+                                <img src="https://placehold.co/800x560/1e293b/94a3b8?text=Form+Library" alt="양식지 자료실 화면" class="w-full h-auto object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-950 text-slate-400 py-14 text-center border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-sm leading-relaxed mb-5 space-y-1">
+                <p class="text-slate-200 font-medium tracking-wide">아라텔레콤</p>
+                <p>대표자 : 윤승만 | 사업자등록번호 : 495-06-03207</p>
+                <p>경기도 안산시 단원구 화랑로 130, 상가 1동 121호 (원곡동, 초지역메이져푸르지오 에코단지)</p>
+                <p>E-mail : aratelecom@naver.com | Tel : 031-405-9570</p>
+            </div>
+            <p class="mb-5 text-slate-500">ARA Solution © 2026. All rights reserved.</p>
+            <div class="flex justify-center gap-6 text-sm">
+                <a href="#" class="hover:text-white transition-colors">이용약관</a>
+                <a href="#" class="hover:text-white transition-colors">개인정보처리방침</a>
+                <a href="#" class="hover:text-white transition-colors">라이선스 문의</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const revealEls = document.querySelectorAll('.reveal');
+        if (revealEls.length && 'IntersectionObserver' in window) {
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+            revealEls.forEach((el) => revealObserver.observe(el));
+        } else {
+            revealEls.forEach((el) => el.classList.add('is-visible'));
+        }
+    </script>
+</body>
+</html>

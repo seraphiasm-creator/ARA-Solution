@@ -1,15 +1,20 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="loading-fonts">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>라이선스 구매 - ARA Planner</title>
     <link rel="icon" type="image/png" href="assets/ara-planner-icon.png">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
     <style>
+        html.loading-fonts body { visibility: hidden; }
+        html:not(.loading-fonts) body { visibility: visible; }
+
         body {
-            font-family: 'Pretendard', sans-serif;
+            font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
             background-color: #f8fafc;
             color: #334155;
         }
@@ -18,10 +23,19 @@
             box-shadow: 0 10px 40px -10px rgba(0,0,0,0.08);
         }
     </style>
+    <script>
+        (function () {
+            function ready() { document.documentElement.classList.remove('loading-fonts'); }
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(ready);
+            }
+            setTimeout(ready, 150);
+        })();
+    </script>
 </head>
 <body class="antialiased min-h-screen">
     <main class="max-w-6xl mx-auto px-6 py-10 md:py-16">
-        <a href="index.html#pricing" class="inline-flex items-center gap-2 bg-white border border-slate-200 hover:border-blue-300 text-blue-600 hover:text-blue-700 font-medium px-5 py-2.5 rounded-full soft-shadow transition-all mb-8 active:scale-95">
+        <a href="pricing.html" class="inline-flex items-center gap-2 bg-white border border-slate-200 hover:border-blue-300 text-blue-600 hover:text-blue-700 font-medium px-5 py-2.5 rounded-full soft-shadow transition-all mb-8 active:scale-95">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
             </svg>
