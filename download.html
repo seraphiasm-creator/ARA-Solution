@@ -169,10 +169,10 @@
                     내컴퓨터에 안전하게 보관
                 </span>
 
-                <button onclick="handleDownload()" class="w-full max-w-[26rem] mx-auto mb-6 bg-slate-900 hover:bg-slate-800 hover:text-blue-400 text-white font-bold text-lg px-8 py-4 rounded-xl transition-colors active:scale-95 flex items-center justify-center gap-2 soft-shadow-lg">
+                <a href="https://github.com/seraphiasm-creator/araplanner_releases/releases/download/untagged-38ae8237065430e6aacb/-Setup-1.0.1.exe" class="w-full max-w-[26rem] mx-auto mb-6 bg-slate-900 hover:bg-slate-800 hover:text-blue-400 text-white font-bold text-lg px-8 py-4 rounded-xl transition-colors active:scale-95 flex items-center justify-center gap-2 soft-shadow-lg">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
                     Windows용 다운로드
-                </button>
+                </a>
 
                 <div class="bg-white/90 backdrop-blur-sm px-5 py-3.5 rounded-3xl soft-shadow border border-slate-100 max-w-[22.5rem] mx-auto">
                     <div class="flex items-center gap-3 text-left pl-3">
@@ -208,10 +208,6 @@
     </footer>
 
     <script>
-        function handleDownload() {
-            alert('PC버전 다운로드가 시작됩니다.\n(안전한 로컬 전용 인스톨러입니다.)');
-        }
-
         const revealEls = document.querySelectorAll('.reveal');
         if (revealEls.length && 'IntersectionObserver' in window) {
             const revealObserver = new IntersectionObserver((entries) => {
