@@ -15,6 +15,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=optional">
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/page-transitions.css">
+    <script src="js/page-transitions.js"></script>
 
     <style>
         html.loading-fonts body { visibility: hidden; }
@@ -134,7 +136,10 @@
                 <a href="support.html" class="nav-link is-selected">문의</a>
             </nav>
 
-            <a href="download.html" class="nav-download-btn">다운로드</a>
+            <div class="flex items-center gap-2">
+                <div id="auth-actions" class="hidden sm:flex items-center gap-1"></div>
+                <a href="download.html" class="nav-download-btn">다운로드</a>
+            </div>
         </div>
     </header>
 
@@ -146,7 +151,7 @@
                 <p class="text-slate-500 text-lg">카카오톡 채널을 통해 빠르고 편리하게 문의하세요.</p>
             </div>
             <div class="flex justify-center reveal reveal-delay-1">
-                <a href="#" onclick="handleKakaoContact(event)" class="inline-flex items-center justify-center gap-3 bg-[#FEE500] hover:bg-[#f5dc00] text-slate-900 font-bold text-lg px-10 py-4 rounded-full shadow-md shadow-yellow-400/25 transition-all hover:-translate-y-0.5 active:scale-95">
+                <a href="http://pfkakao.com/_xJiQex" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 bg-[#FEE500] hover:bg-[#f5dc00] text-slate-900 font-bold text-lg px-10 py-4 rounded-full shadow-md shadow-yellow-400/25 transition-all hover:-translate-y-0.5 active:scale-95">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.86 5.33 4.66 6.74-.15.54-.96 3.46-.99 3.7 0 0-.02.17.09.24.11.07.24.01.24.01.32-.04 3.69-2.43 4.27-2.84.55.08 1.13.12 1.73.12 5.52 0 10-3.58 10-8S17.52 3 12 3z"/>
                     </svg>
@@ -180,11 +185,6 @@
     </footer>
 
     <script>
-        function handleKakaoContact(event) {
-            event.preventDefault();
-            alert('카카오톡 채널로 연결됩니다.\n(채널 주소를 등록해 주세요.)');
-        }
-
         const revealEls = document.querySelectorAll('.reveal');
         if (revealEls.length && 'IntersectionObserver' in window) {
             const revealObserver = new IntersectionObserver((entries) => {
@@ -201,5 +201,6 @@
             revealEls.forEach((el) => el.classList.add('is-visible'));
         }
     </script>
+    <script type="module" src="js/nav-auth.js"></script>
 </body>
 </html>
