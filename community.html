@@ -15,6 +15,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=optional">
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/page-transitions.css">
+    <script src="js/page-transitions.js"></script>
 
     <style>
         html.loading-fonts body { visibility: hidden; }
@@ -106,33 +108,11 @@
             transform: translateY(0);
         }
 
-        .page-enter {
-            animation: pageEnterCommunity 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-
-        .page-enter .coming-icon {
-            animation: iconPop 700ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
-        }
-
-        @keyframes pageEnterCommunity {
-            from { opacity: 0; transform: translateX(28px) scale(0.98); }
-            to { opacity: 1; transform: translateX(0) scale(1); }
-        }
-
-        @keyframes iconPop {
-            from { opacity: 0; transform: scale(0.72) rotate(8deg); }
-            to { opacity: 1; transform: scale(1) rotate(0deg); }
-        }
-
         @media (prefers-reduced-motion: reduce) {
             .reveal {
                 opacity: 1;
                 transform: none;
                 transition: none;
-            }
-            .page-enter,
-            .page-enter .coming-icon {
-                animation: none;
             }
         }
     </style>
@@ -162,7 +142,10 @@
                 <a href="support.html" class="nav-link">문의</a>
             </nav>
 
-            <a href="download.html" class="nav-download-btn">다운로드</a>
+            <div class="flex items-center gap-2">
+                <div id="auth-actions" class="hidden sm:flex items-center gap-1"></div>
+                <a href="download.html" class="nav-download-btn">다운로드</a>
+            </div>
         </div>
     </header>
 
@@ -204,5 +187,6 @@
             </div>
         </div>
     </footer>
+    <script type="module" src="js/nav-auth.js"></script>
 </body>
 </html>

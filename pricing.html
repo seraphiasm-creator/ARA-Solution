@@ -15,6 +15,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=optional">
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/page-transitions.css">
+    <script src="js/page-transitions.js"></script>
 
     <style>
         html.loading-fonts body { visibility: hidden; }
@@ -145,24 +147,6 @@
 
         .reveal-delay-1 { transition-delay: 80ms; }
 
-        .page-enter {
-            animation: pageEnterPricing 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-
-        .page-enter .coming-icon {
-            animation: iconPop 700ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
-        }
-
-        @keyframes pageEnterPricing {
-            from { opacity: 0; transform: translateX(-28px) scale(0.98); }
-            to { opacity: 1; transform: translateX(0) scale(1); }
-        }
-
-        @keyframes iconPop {
-            from { opacity: 0; transform: scale(0.72) rotate(-8deg); }
-            to { opacity: 1; transform: scale(1) rotate(0deg); }
-        }
-
         .modal-enter {
             opacity: 0;
             transform: scale(0.95);
@@ -181,10 +165,6 @@
             }
             .pricing-card {
                 transition: none;
-            }
-            .page-enter,
-            .page-enter .coming-icon {
-                animation: none;
             }
         }
     </style>
@@ -214,34 +194,16 @@
                 <a href="support.html" class="nav-link">문의</a>
             </nav>
 
-            <a href="download.html" class="nav-download-btn">다운로드</a>
+            <div class="flex items-center gap-2">
+                <div id="auth-actions" class="hidden sm:flex items-center gap-1"></div>
+                <a href="download.html" class="nav-download-btn">다운로드</a>
+            </div>
         </div>
     </header>
 
     <main class="flex-1 pt-16">
-        <!-- 준비중 화면 -->
-        <section class="min-h-[calc(100vh-4rem)] flex items-center justify-center px-6 relative overflow-hidden">
-            <div class="absolute top-1/3 left-[40%] -translate-x-1/2 -translate-y-1/2 w-[34rem] h-[34rem] bg-blue-500/[0.12] blur-[100px] rounded-full -z-10"></div>
-            <div class="absolute bottom-1/4 right-[18%] w-56 h-56 bg-indigo-400/[0.08] blur-[80px] rounded-full -z-10"></div>
-
-            <div class="page-enter max-w-lg mx-auto text-center">
-                <p class="section-label mb-6">Pricing</p>
-                <div class="coming-icon w-16 h-16 mx-auto mb-6 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
-                    </svg>
-                </div>
-                <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-3 tracking-tight">요금제 준비중</h1>
-                <p class="text-slate-500 text-lg mb-2">요금 · 라이선스 안내를 준비하고 있어요.</p>
-                <p class="text-slate-400 text-sm mb-10">곧 공개될 예정입니다.</p>
-                <a href="index.html" class="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-3.5 rounded-xl transition-colors">
-                    홈으로 돌아가기
-                </a>
-            </div>
-        </section>
-
-        <!-- 기존 요금제 콘텐츠 (나중에 사용) -->
-        <section id="pricing-content-archived" class="hidden pt-10 pb-24 border-y border-slate-200/60 relative overflow-hidden min-h-[calc(100vh-4rem)] flex items-start" aria-hidden="true">
+        <!-- 요금제 선택 -->
+        <section id="pricing-content" class="pt-10 pb-24 border-y border-slate-200/60 relative overflow-hidden min-h-[calc(100vh-4rem)] flex items-start">
             <div class="absolute inset-0 bg-gradient-to-b from-slate-50 via-blue-50/40 to-slate-50 -z-10"></div>
             <div class="max-w-5xl mx-auto px-6 w-full">
                 <div class="text-center mb-14 reveal">
@@ -260,12 +222,12 @@
                             <p class="text-4xl font-extrabold text-slate-900 mb-1 tracking-tight">무료</p>
                             <p class="text-slate-400 text-sm">1개월 무료 체험</p>
                         </div>
-                        <a href="free_licence_management.html" class="w-full border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-bold py-3.5 rounded-xl transition-colors mb-2 text-center block">
+                        <button type="button" onclick="selectPlan('free')" class="w-full border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-bold py-3.5 rounded-xl transition-colors mb-2 text-center">
                             무료 라이선스 받기
-                        </a>
+                        </button>
                         <p class="text-center text-sm text-slate-500 mb-8 flex items-center justify-center gap-1.5">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-600" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            회원가입 없이 바로 시작
+                            로그인 후 플랜 선택
                         </p>
                         <ul class="space-y-3 text-slate-700 text-sm mt-auto">
                             <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>최적플랜 자동추천</li>
@@ -289,12 +251,12 @@
                             <p class="text-4xl font-extrabold text-slate-900 mb-1 tracking-tight">월 9,900원</p>
                             <p class="text-slate-400 text-sm">118,800원 / 1년 (VAT 포함)</p>
                         </div>
-                        <button onclick="openComingSoonModal()" class="w-full border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-bold py-3.5 rounded-xl transition-colors mb-2">
+                        <button type="button" onclick="selectPlan('basic')" class="w-full border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-bold py-3.5 rounded-xl transition-colors mb-2">
                             베이직 라이선스 구매
                         </button>
                         <p class="text-center text-sm text-slate-500 mb-8 flex items-center justify-center gap-1.5">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
-                            회원가입 없이 카드 결제 가능
+                            로그인 후 플랜 선택
                         </p>
                         <ul class="space-y-3 text-slate-700 text-sm mt-auto">
                             <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>최적플랜 자동추천</li>
@@ -347,23 +309,38 @@
         </div>
     </div>
 
-    <script>
+    <script type="module" src="js/nav-auth.js"></script>
+    <script type="module">
+        import AraAuth from './js/auth.js';
+
         const comingSoonModal = document.getElementById('coming-soon-modal');
         const comingSoonContent = document.getElementById('coming-soon-content');
 
-        function openComingSoonModal() {
+        window.openComingSoonModal = function openComingSoonModal() {
             comingSoonModal.classList.remove('hidden');
             requestAnimationFrame(() => {
                 comingSoonContent.classList.add('modal-enter-active');
             });
-        }
+        };
 
-        function closeComingSoonModal() {
+        window.closeComingSoonModal = function closeComingSoonModal() {
             comingSoonContent.classList.remove('modal-enter-active');
             setTimeout(() => {
                 comingSoonModal.classList.add('hidden');
             }, 300);
-        }
+        };
+
+        window.selectPlan = async function selectPlan(plan) {
+            if (!(await AraAuth.requireLogin({ next: 'pricing.html', plan }))) return;
+
+            if (plan === 'free') {
+                location.href = 'mypage.html';
+                return;
+            }
+            if (plan === 'basic') {
+                openComingSoonModal();
+            }
+        };
 
         const revealEls = document.querySelectorAll('.reveal');
         if (revealEls.length && 'IntersectionObserver' in window) {
