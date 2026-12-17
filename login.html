@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth loading-fonts">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로그인 - araplanner</title>
+    <link rel="icon" type="image/png" href="assets/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/brand-mark.png">
+    <link rel="stylesheet" href="fonts/brand-fonts.css">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=optional">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/page-transitions.css">
+    <script src="js/page-transitions.js"></script>
+    <style>
+        html.loading-fonts body { visibility: hidden; }
+        html:not(.loading-fonts) body { visibility: visible; }
+
+        body {
+            font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            color: #334155;
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(ellipse 80% 50% at 10% -10%, rgba(37, 99, 235, 0.09), transparent 55%),
+                radial-gradient(ellipse 60% 40% at 100% 0%, rgba(14, 165, 233, 0.07), transparent 50%),
+                linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+            background-attachment: fixed;
+        }
+
+        .brand-name {
+            font-family: 'Outfit', 'Pretendard', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            line-height: 1.75rem;
+            letter-spacing: -0.03em;
+        }
+
+        .nav-link {
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            line-height: 1.25rem;
+            color: #64748b;
+        }
+
+        .nav-link:hover { color: #2563eb; }
+
+        .nav-download-btn {
+            background-color: #2563eb;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+            padding: 0.625rem 1.25rem;
+            border-radius: 9999px;
+            box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.45);
+        }
+
+        .nav-download-btn:hover { background-color: #1d4ed8; color: #fff; }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(16px) saturate(1.4);
+            -webkit-backdrop-filter: blur(16px) saturate(1.4);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+        }
+
+        .soft-shadow {
+            box-shadow:
+                0 1px 2px rgba(15, 23, 42, 0.04),
+                0 12px 40px -12px rgba(15, 23, 42, 0.12);
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #2563eb;
+        }
+
+        .field-input {
+            width: 100%;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.9rem;
+            padding: 0.875rem 1rem;
+            background: #f8fafc;
+            color: #1e293b;
+            transition: background 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+        }
+
+        .field-input:focus {
+            outline: none;
+            background: #fff;
+            border-color: transparent;
+            box-shadow: 0 0 0 2px #3b82f6;
+        }
+    </style>
+    <script>
+        (function () {
+            function ready() { document.documentElement.classList.remove('loading-fonts'); }
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(ready);
+            setTimeout(ready, 150);
+        })();
+    </script>
+</head>
+<body class="antialiased flex flex-col min-h-screen relative">
+
+    <header class="fixed top-0 left-0 right-0 glass-header z-40">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <img src="assets/ara-planner-logo-color.svg" alt="araplanner" class="w-10 h-10 object-contain">
+                <span class="brand-name text-slate-900">araplanner</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-2 text-slate-500">
+                <a href="strongpoint.html" class="nav-link">핵심 차별점</a>
+                <a href="pricing.html" class="nav-link">요금제</a>
+                <a href="community.html" class="nav-link">커뮤니티</a>
+                <a href="support.html" class="nav-link">문의</a>
+            </nav>
+            <div class="flex items-center gap-2">
+                <div id="auth-actions" class="flex items-center gap-2">
+                    <a href="login.html" class="nav-auth-btn">로그인</a>
+                    <a href="signup.html" class="nav-auth-btn nav-auth-btn-primary">회원가입</a>
+                </div>
+                <a href="download.html" class="nav-download-btn">다운로드</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 pt-16">
+        <section class="min-h-[calc(100vh-4rem)] flex items-center justify-center px-6 py-16 relative overflow-hidden">
+            <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[34rem] h-[34rem] bg-blue-500/[0.1] blur-[100px] rounded-full -z-10"></div>
+
+            <div class="w-full max-w-lg">
+                <div class="text-center mb-8">
+                    <p class="section-label mb-3">Account</p>
+                    <h1 class="text-3xl font-bold text-slate-900 tracking-tight mb-2">로그인</h1>
+                    <p class="text-slate-500">가입한 이메일과 비밀번호로 로그인하세요</p>
+                </div>
+
+                <div class="bg-white/95 border border-slate-200/90 rounded-[1.75rem] soft-shadow p-6 sm:p-8">
+                    <form id="login-form" class="space-y-4">
+                        <div>
+                            <label for="email" class="block text-sm font-bold text-slate-700 mb-1.5">이메일 *</label>
+                            <input id="email" type="email" required class="field-input" placeholder="store@example.com" autocomplete="email">
+                        </div>
+
+                        <div>
+                            <label for="password" class="block text-sm font-bold text-slate-700 mb-1.5">비밀번호 *</label>
+                            <input id="password" type="password" required minlength="6" class="field-input" placeholder="비밀번호 입력" autocomplete="current-password">
+                        </div>
+
+                        <p id="form-error" class="hidden text-sm font-bold text-rose-500"></p>
+                        <p id="form-success" class="hidden text-sm font-bold text-emerald-600"></p>
+
+                        <button type="submit" id="submit-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl transition-colors active:scale-[0.99]">
+                            로그인
+                        </button>
+                    </form>
+
+                    <p class="text-center text-sm text-slate-500 mt-5">
+                        아직 계정이 없으신가요?
+                        <a id="signup-link" href="signup.html" class="font-semibold text-blue-600 hover:text-blue-700">회원가입</a>
+                    </p>
+                </div>
+
+                <div class="text-center mt-6">
+                    <a href="pricing.html" class="text-sm font-semibold text-blue-600 hover:text-blue-700">요금제로 돌아가기</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="js/nav-auth.js"></script>
+    <script type="module">
+        import AraAuth from './js/auth.js';
+
+        const params = new URLSearchParams(location.search);
+        const nextUrl = params.get('next') || 'mypage.html';
+        const signupLink = document.getElementById('signup-link');
+        const signupParams = new URLSearchParams();
+        if (params.get('next')) signupParams.set('next', params.get('next'));
+        if (params.get('plan')) signupParams.set('plan', params.get('plan'));
+        const signupQuery = signupParams.toString();
+        signupLink.href = signupQuery ? `signup.html?${signupQuery}` : 'signup.html';
+
+        const form = document.getElementById('login-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const formError = document.getElementById('form-error');
+        const formSuccess = document.getElementById('form-success');
+
+        if (params.get('registered') === '1') {
+            formSuccess.textContent = '회원가입이 완료되었습니다. 로그인해 주세요.';
+            formSuccess.classList.remove('hidden');
+        }
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            formError.classList.add('hidden');
+            formSuccess.classList.add('hidden');
+            submitBtn.disabled = true;
+            submitBtn.textContent = '로그인 중…';
+
+            let result;
+            try {
+                result = await AraAuth.login(
+                    document.getElementById('email').value.trim(),
+                    document.getElementById('password').value
+                );
+            } catch (_) {
+                result = { ok: false, message: '요청 처리 중 오류가 발생했습니다.' };
+            }
+
+            submitBtn.disabled = false;
+            submitBtn.textContent = '로그인';
+
+            if (!result.ok) {
+                formError.textContent = result.message;
+                formError.classList.remove('hidden');
+                return;
+            }
+
+            location.href = nextUrl;
+        });
+
+        if (await AraAuth.isLoggedIn()) {
+            location.replace(nextUrl);
+        }
+    </script>
+</body>
+</html>

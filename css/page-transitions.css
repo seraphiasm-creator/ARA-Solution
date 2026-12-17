@@ -1,0 +1,129 @@
+/* Unified page enter / exit / reveal across the site */
+
+/* 스크롤바 유무로 가로 흔들림 방지 */
+html {
+    scrollbar-gutter: stable;
+}
+
+/*
+  body에 transform을 주면 position:fixed 헤더 기준이 깨져
+  진입 직후 화면이 옆으로 밀리는 것처럼 보입니다.
+  페이지 전환은 opacity만 사용합니다.
+*/
+html.pt-pending body {
+    opacity: 0;
+}
+
+html.pt-entered body {
+    opacity: 1;
+    transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.pt-exiting body {
+    opacity: 0;
+    transition: opacity 200ms cubic-bezier(0.4, 0, 1, 1);
+    pointer-events: none;
+}
+
+/* 헤더 인증 영역: 비동기 삽입 전후 레이아웃 점프 방지 */
+#auth-actions {
+    min-width: 10.5rem;
+    justify-content: flex-end;
+}
+
+.nav-auth-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    padding: 0.55rem 1rem;
+    border-radius: 9999px;
+    border: 1.5px solid #cbd5e1;
+    color: #334155;
+    background: #fff;
+}
+
+.nav-auth-btn:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+}
+
+.nav-auth-btn-primary {
+    border-color: transparent;
+    background: #0f172a;
+    color: #fff;
+}
+
+.nav-auth-btn-primary:hover {
+    background: #1e293b;
+    color: #fff;
+}
+
+.page-enter {
+    animation: araPageEnter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-enter .coming-icon {
+    animation: araIconPop 640ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+}
+
+@keyframes araPageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes araIconPop {
+    from {
+        opacity: 0;
+        transform: scale(0.86);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+        opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 80ms; }
+.reveal-delay-2 { transition-delay: 160ms; }
+
+@media (prefers-reduced-motion: reduce) {
+    html.pt-pending body,
+    html.pt-entered body,
+    html.pt-exiting body {
+        opacity: 1;
+        transition: none;
+        pointer-events: auto;
+    }
+
+    .page-enter,
+    .page-enter .coming-icon {
+        animation: none;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

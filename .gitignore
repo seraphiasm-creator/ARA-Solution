@@ -1,0 +1,17 @@
+# 환경 변수 파일 (비밀키·API 키 노출 방지)
+.env
+.env.*
+!.env.example
+
+# 의존성 및 빌드 산출물
+node_modules/
+dist/
+build/
+.next/
+out/
+
+# 로그 및 OS 임시 파일
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

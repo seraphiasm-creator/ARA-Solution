@@ -1,0 +1,29 @@
+﻿/* Brand fonts from MobilePlanner (SIL OFL) */
+@font-face {
+    font-family: 'SUIT';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('suit/SUIT-Bold.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'SUIT';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url('suit/SUIT-ExtraBold.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Wanted Sans';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('wanted-sans/WantedSans-Bold.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Wanted Sans';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url('wanted-sans/WantedSans-ExtraBold.woff2') format('woff2');
+}

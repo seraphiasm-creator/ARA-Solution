@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth loading-fonts">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이페이지 - araplanner</title>
+    <link rel="icon" type="image/png" href="assets/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/brand-mark.png">
+    <link rel="stylesheet" href="fonts/brand-fonts.css">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=optional">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/page-transitions.css">
+    <script src="js/page-transitions.js"></script>
+    <style>
+        html.loading-fonts body { visibility: hidden; }
+        html:not(.loading-fonts) body { visibility: visible; }
+
+        body {
+            font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            color: #334155;
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(ellipse 80% 50% at 10% -10%, rgba(37, 99, 235, 0.09), transparent 55%),
+                radial-gradient(ellipse 60% 40% at 100% 0%, rgba(14, 165, 233, 0.07), transparent 50%),
+                linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+            background-attachment: fixed;
+        }
+
+        .brand-name {
+            font-family: 'Outfit', 'Pretendard', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            line-height: 1.75rem;
+            letter-spacing: -0.03em;
+        }
+
+        .nav-link {
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            line-height: 1.25rem;
+            color: #64748b;
+        }
+
+        .nav-link:hover { color: #2563eb; }
+
+        .nav-download-btn {
+            background-color: #2563eb;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+            padding: 0.625rem 1.25rem;
+            border-radius: 9999px;
+            box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.45);
+        }
+
+        .nav-download-btn:hover { background-color: #1d4ed8; color: #fff; }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(16px) saturate(1.4);
+            -webkit-backdrop-filter: blur(16px) saturate(1.4);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+        }
+
+        .soft-shadow {
+            box-shadow:
+                0 1px 2px rgba(15, 23, 42, 0.04),
+                0 12px 40px -12px rgba(15, 23, 42, 0.12);
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #2563eb;
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            border-radius: 1.5rem;
+            box-shadow:
+                0 1px 2px rgba(15, 23, 42, 0.04),
+                0 12px 40px -12px rgba(15, 23, 42, 0.12);
+            padding: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .panel { padding: 1.75rem; }
+        }
+
+        .panel-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 1rem;
+        }
+
+        .info-grid {
+            display: grid;
+            gap: 0.85rem 1.25rem;
+        }
+
+        @media (min-width: 640px) {
+            .info-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: #94a3b8;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-value {
+            font-size: 0.975rem;
+            font-weight: 600;
+            color: #0f172a;
+            word-break: break-all;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.3rem 0.7rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .status-active { background: #ecfdf5; color: #047857; }
+        .status-expired { background: #fff1f2; color: #be123c; }
+        .status-suspended { background: #fff7ed; color: #c2410c; }
+        .status-other { background: #f1f5f9; color: #475569; }
+
+        .modal-enter {
+            opacity: 0;
+            transform: scale(0.96);
+        }
+
+        .modal-enter-active {
+            opacity: 1;
+            transform: scale(1);
+            transition: opacity 280ms ease-out, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+    <script>
+        document.fonts.ready.then(function () {
+            document.documentElement.classList.remove('loading-fonts');
+        });
+        setTimeout(function () {
+            document.documentElement.classList.remove('loading-fonts');
+        }, 1200);
+    </script>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+    <header class="fixed top-0 left-0 right-0 glass-header z-40">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <img src="assets/brand-mark.png" alt="araplanner" class="w-10 h-10 object-contain">
+                <span class="brand-name">araplanner</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-2 text-slate-500">
+                <a href="strongpoint.html" class="nav-link">핵심 차별점</a>
+                <a href="pricing.html" class="nav-link">요금제</a>
+                <a href="community.html" class="nav-link">커뮤니티</a>
+                <a href="support.html" class="nav-link">문의</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <div id="auth-actions" class="flex items-center gap-2">
+                    <a href="login.html" class="nav-auth-btn">로그인</a>
+                    <a href="signup.html" class="nav-auth-btn nav-auth-btn-primary">회원가입</a>
+                </div>
+                <a href="download.html" class="nav-download-btn">다운로드</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 pt-16">
+        <section class="px-6 py-12 md:py-16">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-10">
+                    <p class="section-label mb-3">My Page</p>
+                    <h1 class="text-3xl font-bold text-slate-900 tracking-tight mb-2">마이페이지</h1>
+                    <p class="text-slate-500">매장 라이선스와 등록 기기를 한눈에 관리하세요</p>
+                </div>
+
+                <div id="loading-state" class="panel text-center text-slate-500">
+                    라이선스 정보를 불러오는 중…
+                </div>
+
+                <div id="empty-state" class="hidden panel text-center">
+                    <p class="text-slate-700 font-semibold mb-2">아직 발급된 라이선스가 없습니다</p>
+                    <p class="text-slate-500 text-sm mb-6">구독 결제 후 라이선스 키가 발급됩니다.</p>
+                    <a href="pricing.html" class="inline-flex bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-3 rounded-xl transition-colors">요금제로 이동</a>
+                </div>
+
+                <div id="error-state" class="hidden panel text-center border-rose-200">
+                    <p id="error-message" class="text-rose-600 font-semibold mb-4"></p>
+                    <button type="button" id="retry-btn" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-5 py-3 rounded-xl transition-colors">다시 시도</button>
+                </div>
+
+                <div id="dashboard" class="hidden space-y-5">
+                    <!-- 1. 계정 및 매장 정보 -->
+                    <section class="panel">
+                        <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+                            <h2 class="panel-title mb-0">계정 및 매장 정보</h2>
+                            <button type="button" id="logout-btn" class="text-sm font-bold text-slate-500 hover:text-rose-600 transition-colors">
+                                로그아웃
+                            </button>
+                        </div>
+                        <div class="info-grid">
+                            <div>
+                                <p class="info-label">로그인 이메일</p>
+                                <p id="account-email" class="info-value">-</p>
+                            </div>
+                            <div>
+                                <p class="info-label">매장명</p>
+                                <p id="account-store" class="info-value">-</p>
+                            </div>
+                            <div>
+                                <p class="info-label">담당자 / 대표자</p>
+                                <p id="account-manager" class="info-value">-</p>
+                            </div>
+                            <div>
+                                <p class="info-label">매장 연락처</p>
+                                <p id="account-phone" class="info-value">-</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 2. 구독·라이선스 상태 -->
+                    <section class="panel">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <h2 class="panel-title mb-0">구독·라이선스 상태</h2>
+                            <span id="license-status-pill" class="status-pill status-other">-</span>
+                        </div>
+                        <div class="info-grid">
+                            <div>
+                                <p class="info-label">이용 상태</p>
+                                <p id="license-status-text" class="info-value">-</p>
+                            </div>
+                            <div>
+                                <p class="info-label">플랜 / 요금제</p>
+                                <p id="license-plan" class="info-value">-</p>
+                            </div>
+                            <div>
+                                <p class="info-label">만료일</p>
+                                <p id="license-expires" class="info-value">-</p>
+                            </div>
+                            <div>
+                                <p class="info-label">남은 일수</p>
+                                <p id="license-days" class="info-value">-</p>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <p class="info-label">라이선스 키</p>
+                                <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                                    <code id="license-key" class="info-value font-mono text-sm flex-1">-</code>
+                                    <button type="button" id="copy-license-btn" class="shrink-0 bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold px-4 py-2.5 rounded-xl transition-colors">
+                                        원클릭 복사
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 3. 등록 기기 관리 -->
+                    <section class="panel">
+                        <h2 class="panel-title">등록 기기 관리</h2>
+                        <div class="info-grid mb-5">
+                            <div>
+                                <p class="info-label">기기 등록 상태</p>
+                                <p id="machine-status" class="info-value">미등록</p>
+                            </div>
+                            <div>
+                                <p class="info-label">등록 기기 ID</p>
+                                <p id="machine-id-masked" class="info-value font-mono text-sm">-</p>
+                            </div>
+                        </div>
+                        <button type="button" id="reset-device-btn" class="w-full sm:w-auto border-2 border-slate-200 hover:border-slate-300 text-slate-700 font-bold px-5 py-3 rounded-xl transition-colors">
+                            기기 초기화
+                        </button>
+                        <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                            PC 교체 또는 윈도우 재설치 시에만 사용해 주세요.
+                        </p>
+                    </section>
+
+                    <!-- 4. 설치 및 업데이트 -->
+                    <section class="panel">
+                        <h2 class="panel-title">설치 및 업데이트</h2>
+                        <p class="text-slate-600 mb-4">
+                            현재 최신 버전: <span id="latest-version" class="font-bold text-slate-900">확인 중…</span>
+                        </p>
+                        <a id="download-latest-btn"
+                           href="https://github.com/seraphiasm-creator/araplanner_releases/releases/latest"
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-3.5 rounded-xl transition-colors">
+                            최신 설치본 다운로드
+                        </a>
+                        <div class="mt-4 bg-slate-50 border border-slate-100 rounded-xl px-4 py-3 text-xs text-slate-500 leading-relaxed">
+                            <p>브라우저 다운로드 목록에서 신뢰 확인 팝업의 「유지」를 선택한 뒤, 삭제 버튼 옆 ▼ 메뉴에서 「그래도 계속」을 선택하세요.</p>
+                            <p class="mt-1.5">Windows 보호 경고가 나오면 「추가 정보」 → 「실행」을 선택하면 정상 설치됩니다.</p>
+                        </div>
+                    </section>
+
+                    <!-- 5. 고객지원 -->
+                    <section class="panel">
+                        <h2 class="panel-title">고객지원</h2>
+                        <p class="text-sm text-slate-500 mb-4 leading-relaxed">
+                            기기 변경·재설치 후에도 로그인만 하시면 새 PC에 자동 등록됩니다. 문제가 있으면 카카오톡으로 문의해 주세요.
+                        </p>
+                        <button type="button" id="kakao-support-btn"
+                                class="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-[#FEE500] hover:bg-[#f5dc00] text-slate-900 font-bold px-5 py-3.5 rounded-xl transition-colors">
+                            아라플래너 카카오톡 1:1 문의
+                        </button>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-950 text-slate-400 py-14 text-center border-t border-slate-800 mt-auto">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-sm leading-relaxed mb-5 space-y-1">
+                <p class="text-slate-200 font-medium tracking-wide">아라텔레콤</p>
+                <p>대표자 : 윤승만 | 사업자등록번호 : 495-06-03207</p>
+                <p>경기도 안산시 단원구 화랑로 130, 상가 1동 121호 (원곡동, 초지역메이져푸르지오 에코단지)</p>
+                <p>E-mail : aratelecom@naver.com | Tel : 031-405-9570</p>
+            </div>
+            <p class="mb-5 text-slate-500">ARA Solution © 2026. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 기기 초기화 확인 모달 -->
+    <div id="reset-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm cursor-pointer" id="reset-modal-backdrop"></div>
+        <div id="reset-modal-content" class="bg-white w-full max-w-md mx-4 p-7 rounded-[1.75rem] soft-shadow relative z-10 modal-enter">
+            <h3 class="text-xl font-bold text-slate-900 mb-3">기기 초기화</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                PC 교체 또는 윈도우 재설치 시에만 사용해 주세요. 초기화 후 새 PC에서 아라플래너를 실행해 로그인하면 자동 등록됩니다.
+            </p>
+            <p id="reset-modal-error" class="hidden text-sm font-bold text-rose-500 mb-3"></p>
+            <div class="flex flex-col sm:flex-row gap-2">
+                <button type="button" id="reset-cancel-btn" class="flex-1 border-2 border-slate-200 text-slate-600 font-bold py-3 rounded-xl hover:border-slate-300 transition-colors">
+                    취소
+                </button>
+                <button type="button" id="reset-confirm-btn" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 rounded-xl transition-colors">
+                    초기화 실행
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/nav-auth.js"></script>
+    <script type="module">
+        import AraAuth from './js/auth.js';
+
+        const RELEASE_URL = 'https://github.com/seraphiasm-creator/araplanner_releases/releases/latest';
+        const RELEASE_API = 'https://api.github.com/repos/seraphiasm-creator/araplanner_releases/releases/latest';
+        const KAKAO_CHANNEL_URL = 'https://pf.kakao.com/_xjiQeX';
+
+        const loadingState = document.getElementById('loading-state');
+        const emptyState = document.getElementById('empty-state');
+        const errorState = document.getElementById('error-state');
+        const errorMessage = document.getElementById('error-message');
+        const dashboard = document.getElementById('dashboard');
+
+        const resetModal = document.getElementById('reset-modal');
+        const resetModalContent = document.getElementById('reset-modal-content');
+        const resetModalError = document.getElementById('reset-modal-error');
+        const resetConfirmBtn = document.getElementById('reset-confirm-btn');
+
+        let currentLicense = null;
+
+        function showOnly(el) {
+            [loadingState, emptyState, errorState, dashboard].forEach((node) => {
+                node.classList.add('hidden');
+            });
+            el.classList.remove('hidden');
+        }
+
+        function statusPillClass(key) {
+            if (key === 'active') return 'status-active';
+            if (key === 'expired') return 'status-expired';
+            if (key === 'suspended') return 'status-suspended';
+            return 'status-other';
+        }
+
+        function openResetModal() {
+            resetModalError.classList.add('hidden');
+            resetModal.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                resetModalContent.classList.add('modal-enter-active');
+            });
+        }
+
+        function closeResetModal() {
+            resetModalContent.classList.remove('modal-enter-active');
+            setTimeout(() => {
+                resetModal.classList.add('hidden');
+            }, 220);
+        }
+
+        function fillAccount(user, license) {
+            const meta = user?.user_metadata || {};
+            document.getElementById('account-email').textContent = user?.email || '-';
+            document.getElementById('account-store').textContent =
+                license?.store_name || meta.store_name || '-';
+            document.getElementById('account-manager').textContent =
+                license?.manager_name || meta.manager_name || meta.owner_name || '-';
+            document.getElementById('account-phone').textContent =
+                license?.store_phone || meta.store_phone || meta.contact_phone || '-';
+        }
+
+        function fillLicense(license) {
+            const mapped = AraAuth.mapLicenseStatus(license.status, license.expires_at);
+            const pill = document.getElementById('license-status-pill');
+            pill.textContent = mapped.label;
+            pill.className = 'status-pill ' + statusPillClass(mapped.key);
+
+            document.getElementById('license-status-text').textContent = mapped.label;
+            document.getElementById('license-plan').textContent = license.plan_name || '-';
+            document.getElementById('license-expires').textContent =
+                AraAuth.formatExpiresDate(license.expires_at);
+
+            const days = AraAuth.daysRemaining(license.expires_at);
+            if (days === null) {
+                document.getElementById('license-days').textContent = '-';
+            } else if (days < 0) {
+                document.getElementById('license-days').textContent = `${Math.abs(days)}일 지남`;
+            } else if (days === 0) {
+                document.getElementById('license-days').textContent = '오늘 만료';
+            } else {
+                document.getElementById('license-days').textContent = `${days}일`;
+            }
+
+            document.getElementById('license-key').textContent = license.license_key || '-';
+
+            const registered = !!(license.machine_id && String(license.machine_id).trim());
+            document.getElementById('machine-status').textContent = registered ? '등록됨' : '미등록';
+            document.getElementById('machine-id-masked').textContent = registered
+                ? AraAuth.maskMachineId(license.machine_id)
+                : '-';
+
+            const resetBtn = document.getElementById('reset-device-btn');
+            resetBtn.disabled = !registered;
+            resetBtn.classList.toggle('opacity-50', !registered);
+            resetBtn.classList.toggle('cursor-not-allowed', !registered);
+        }
+
+        async function loadLatestVersion() {
+            const versionEl = document.getElementById('latest-version');
+            const downloadBtn = document.getElementById('download-latest-btn');
+            try {
+                const res = await fetch(RELEASE_API, {
+                    headers: { Accept: 'application/vnd.github+json' }
+                });
+                if (!res.ok) throw new Error('release fetch failed');
+                const json = await res.json();
+                versionEl.textContent = json.tag_name || '최신 버전';
+                const exeAsset = (json.assets || []).find((asset) =>
+                    /\.exe$/i.test(asset.name) && !/\.blockmap$/i.test(asset.name)
+                );
+                downloadBtn.href = (exeAsset && exeAsset.browser_download_url)
+                    ? exeAsset.browser_download_url
+                    : RELEASE_URL;
+            } catch (_) {
+                versionEl.textContent = '최신 버전';
+                downloadBtn.href = RELEASE_URL;
+            }
+        }
+
+        async function loadDashboard() {
+            showOnly(loadingState);
+
+            const loggedIn = await AraAuth.requireLogin({ next: 'mypage.html' });
+            if (!loggedIn) return;
+
+            const result = await AraAuth.fetchMyLicense();
+
+            if (!result.ok) {
+                errorMessage.textContent = result.message || '라이선스 정보를 불러오지 못했습니다.';
+                showOnly(errorState);
+                return;
+            }
+
+            if (result.license == null) {
+                if (result.user) fillAccount(result.user, null);
+                showOnly(emptyState);
+                return;
+            }
+
+            currentLicense = result.license;
+            fillAccount(result.user, result.license);
+            fillLicense(result.license);
+            showOnly(dashboard);
+            loadLatestVersion();
+        }
+
+        document.getElementById('retry-btn').addEventListener('click', loadDashboard);
+
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+            const result = await AraAuth.logout();
+            if (!result.ok) {
+                alert(result.message);
+                return;
+            }
+            location.href = 'index.html';
+        });
+
+        document.getElementById('copy-license-btn').addEventListener('click', async () => {
+            const key = currentLicense?.license_key;
+            if (!key) return;
+            const btn = document.getElementById('copy-license-btn');
+            try {
+                await navigator.clipboard.writeText(key);
+                const original = btn.textContent;
+                btn.textContent = '복사됨';
+                setTimeout(() => { btn.textContent = original; }, 1400);
+            } catch (_) {
+                prompt('아래 키를 복사하세요', key);
+            }
+        });
+
+        document.getElementById('reset-device-btn').addEventListener('click', () => {
+            if (!currentLicense?.machine_id) return;
+            openResetModal();
+        });
+
+        document.getElementById('reset-cancel-btn').addEventListener('click', closeResetModal);
+        document.getElementById('reset-modal-backdrop').addEventListener('click', closeResetModal);
+
+        resetConfirmBtn.addEventListener('click', async () => {
+            resetModalError.classList.add('hidden');
+            resetConfirmBtn.disabled = true;
+            const original = resetConfirmBtn.textContent;
+            resetConfirmBtn.textContent = '처리 중…';
+
+            const result = await AraAuth.resetMyMachineId();
+
+            resetConfirmBtn.disabled = false;
+            resetConfirmBtn.textContent = original;
+
+            if (!result.ok) {
+                resetModalError.textContent = result.message;
+                resetModalError.classList.remove('hidden');
+                return;
+            }
+
+            closeResetModal();
+            await loadDashboard();
+        });
+
+        document.getElementById('kakao-support-btn').addEventListener('click', () => {
+            if (KAKAO_CHANNEL_URL) {
+                window.open(KAKAO_CHANNEL_URL, '_blank', 'noopener,noreferrer');
+                return;
+            }
+            alert('카카오톡 채널로 연결됩니다.\n(채널 주소를 등록해 주세요.)');
+        });
+
+        loadDashboard();
+    </script>
+</body>
+</html>
