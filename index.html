@@ -102,6 +102,36 @@
             border-color: #93c5fd;
         }
 
+        .nav-auth-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+            padding: 0.55rem 1rem;
+            border-radius: 9999px;
+            border: 1.5px solid #cbd5e1;
+            color: #334155;
+            background: #fff;
+        }
+
+        .nav-auth-btn:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+        }
+
+        .nav-auth-btn-primary {
+            border-color: transparent;
+            background: #0f172a;
+            color: #fff;
+        }
+
+        .nav-auth-btn-primary:hover {
+            background: #1e293b;
+            color: #fff;
+        }
+
         .soft-shadow {
             box-shadow:
                 0 1px 2px rgba(15, 23, 42, 0.04),
@@ -261,7 +291,10 @@
             </nav>
 
             <div class="flex items-center gap-2">
-                <div id="auth-actions" class="hidden sm:flex items-center gap-1"></div>
+                <div id="auth-actions" class="flex items-center gap-2">
+                    <a href="login.html" class="nav-auth-btn">로그인</a>
+                    <a href="signup.html" class="nav-auth-btn nav-auth-btn-primary">회원가입</a>
+                </div>
                 <a href="download.html" id="nav-download" class="nav-download-btn">다운로드</a>
             </div>
         </div>
