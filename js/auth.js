@@ -23,6 +23,12 @@ function translateAuthError(error) {
     if (message.includes('signup is disabled')) {
         return '현재 회원가입이 비활성화되어 있습니다. 관리자에게 문의해 주세요.';
     }
+    if (message.includes('same password') || message.includes('should be different')) {
+        return '현재 비밀번호와 다른 비밀번호를 입력해 주세요.';
+    }
+    if (message.includes('otp_expired') || message.includes('token has expired') || message.includes('invalid token')) {
+        return '재설정 링크가 만료되었거나 유효하지 않습니다. 비밀번호 찾기를 다시 진행해 주세요.';
+    }
     if (message.includes('rate limit') || status === 429) {
         return '요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.';
     }
@@ -125,6 +131,57 @@ async function logout() {
         return { ok: false, message: translateAuthError(error) };
     }
     return { ok: true };
+}
+
+function passwordResetRedirectUrl() {
+    return new URL('reset-password.html', window.location.href).href;
+}
+
+async function requestPasswordReset(email) {
+    const normalizedEmail = String(email || '').trim().toLowerCase();
+    if (!normalizedEmail) {
+        return { ok: false, message: '이메일을 입력해 주세요.' };
+    }
+
+    const { error } = await supabase.auth.resetPasswordForEmail(normalizedEmail, {
+        redirectTo: passwordResetRedirectUrl()
+    });
+
+    if (error) {
+        return { ok: false, message: translateAuthError(error) };
+    }
+
+    return {
+        ok: true,
+        message: '입력하신 이메일로 비밀번호 재설정 안내를 보냈습니다. 메일함과 스팸함을 확인해 주세요.'
+    };
+}
+
+async function updatePassword(password, confirmPassword) {
+    const nextPassword = String(password || '');
+    const confirmed = String(confirmPassword || '');
+
+    if (!nextPassword || !confirmed) {
+        return { ok: false, message: '새 비밀번호를 모두 입력해 주세요.' };
+    }
+    if (nextPassword.length < 6) {
+        return { ok: false, message: '비밀번호는 6자 이상이어야 합니다.' };
+    }
+    if (nextPassword !== confirmed) {
+        return { ok: false, message: '비밀번호가 서로 일치하지 않습니다.' };
+    }
+
+    const session = await getSession();
+    if (!session) {
+        return { ok: false, message: '재설정 링크가 만료되었거나 유효하지 않습니다. 비밀번호 찾기를 다시 진행해 주세요.' };
+    }
+
+    const { error } = await supabase.auth.updateUser({ password: nextPassword });
+    if (error) {
+        return { ok: false, message: translateAuthError(error) };
+    }
+
+    return { ok: true, message: '비밀번호가 변경되었습니다.' };
 }
 
 async function requireLogin(options) {
@@ -262,6 +319,8 @@ const AraAuth = {
     signup,
     login,
     logout,
+    requestPasswordReset,
+    updatePassword,
     requireLogin,
     fetchMyLicense,
     fetchMyLicenses,
@@ -286,6 +345,8 @@ export {
     signup,
     login,
     logout,
+    requestPasswordReset,
+    updatePassword,
     requireLogin,
     fetchMyLicense,
     fetchMyLicenses,
