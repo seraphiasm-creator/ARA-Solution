@@ -8,12 +8,7 @@ function translateAuthError(error) {
     if (message.includes('invalid login credentials')) {
         return '이메일 또는 비밀번호가 올바르지 않습니다.';
     }
-    if (
-        message.includes('user already registered')
-        || message.includes('already been registered')
-        || message.includes('already registered')
-        || message.includes('already exists')
-    ) {
+    if (message.includes('user already registered') || message.includes('already been registered')) {
         return '이미 가입된 이메일입니다. 로그인해 주세요.';
     }
     if (message.includes('email not confirmed')) {
@@ -49,13 +44,6 @@ async function getSession() {
 async function getUser() {
     const session = await getSession();
     return session?.user || null;
-}
-
-/** 로그인된 세션의 user.id · user.email */
-async function getCurrentUser() {
-    const user = await getUser();
-    if (!user) return null;
-    return { id: user.id, email: user.email || '' };
 }
 
 async function isLoggedIn() {
@@ -99,27 +87,16 @@ async function signup(payload) {
         return { ok: false, message: translateAuthError(error) };
     }
 
-    const identities = data.user && Array.isArray(data.user.identities) ? data.user.identities : null;
-    if (identities && identities.length === 0) {
-        return { ok: false, message: '이미 가입된 이메일입니다. 로그인해 주세요.' };
-    }
-
-    if (!data.session) {
+    if (!data.session && data.user) {
         return {
             ok: true,
             needsEmailConfirm: true,
-            user: data.user || null,
-            message: '이메일 인증 메일을 확인해 주세요'
+            user: data.user,
+            message: '회원가입이 완료되었습니다. 이메일 인증 후 로그인해 주세요.'
         };
     }
 
-    return {
-        ok: true,
-        user: data.user,
-        session: data.session,
-        id: data.user?.id || '',
-        email: data.user?.email || email
-    };
+    return { ok: true, user: data.user, session: data.session };
 }
 
 async function login(email, password) {
@@ -139,14 +116,7 @@ async function login(email, password) {
         return { ok: false, message: translateAuthError(error) };
     }
 
-    const user = data.user || data.session?.user || null;
-    return {
-        ok: true,
-        user,
-        session: data.session,
-        id: user?.id || '',
-        email: user?.email || normalizedEmail
-    };
+    return { ok: true, user: data.user, session: data.session };
 }
 
 async function logout() {
@@ -288,7 +258,6 @@ async function fetchMyLicenses() {
 const AraAuth = {
     getSession,
     getUser,
-    getCurrentUser,
     isLoggedIn,
     signup,
     login,
@@ -313,7 +282,6 @@ export default AraAuth;
 export {
     getSession,
     getUser,
-    getCurrentUser,
     isLoggedIn,
     signup,
     login,

@@ -147,6 +147,30 @@
 
         .reveal-delay-1 { transition-delay: 80ms; }
 
+        .period-chip {
+            min-width: 4.5rem;
+            padding: 0.7rem 1rem;
+            border-radius: 9999px;
+            border: 1.5px solid #e2e8f0;
+            background: #fff;
+            color: #64748b;
+            font-size: 0.875rem;
+            font-weight: 700;
+            transition: background 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+        }
+
+        .period-chip:hover {
+            border-color: #93c5fd;
+            color: #2563eb;
+        }
+
+        .period-chip.is-active {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #fff;
+            box-shadow: 0 8px 20px -10px rgba(37, 99, 235, 0.65);
+        }
+
         .modal-enter {
             opacity: 0;
             transform: scale(0.95);
@@ -205,72 +229,77 @@
     </header>
 
     <main class="flex-1 pt-16">
-        <!-- 요금제 선택 -->
         <section id="pricing-content" class="pt-10 pb-24 border-y border-slate-200/60 relative overflow-hidden min-h-[calc(100vh-4rem)] flex items-start">
             <div class="absolute inset-0 bg-gradient-to-b from-slate-50 via-blue-50/40 to-slate-50 -z-10"></div>
             <div class="max-w-5xl mx-auto px-6 w-full">
-                <div class="text-center mb-14 reveal">
+                <div class="text-center mb-10 reveal">
                     <p class="section-label mb-4">Pricing</p>
-                    <h1 class="text-base md:text-lg text-slate-500 mb-3">최적플랜추천 부터 통합컨설팅까지 한 번에</h1>
-                    <p class="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">1개월 무료 체험으로 시작하세요</p>
+                    <h1 class="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight mb-3">매장 규모에 맞는 정기권</h1>
+                    <p class="text-base md:text-lg text-slate-500">베이직·프로 플랜을 1·3·6·12개월 단위로 결제하세요</p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-2 mb-10 reveal" id="period-selector" role="tablist" aria-label="정기권 기간">
+                    <button type="button" class="period-chip is-active" data-months="1">1개월</button>
+                    <button type="button" class="period-chip" data-months="3">3개월</button>
+                    <button type="button" class="period-chip" data-months="6">6개월</button>
+                    <button type="button" class="period-chip" data-months="12">12개월</button>
                 </div>
 
                 <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                    <!-- 프리 -->
                     <div class="pricing-card rounded-3xl border border-slate-200/90 p-8 soft-shadow flex flex-col reveal">
-                        <div class="text-center mb-8">
-                            <h2 class="text-2xl font-bold text-slate-900 mb-2">프리</h2>
-                            <p class="text-slate-500 text-sm mb-4">araplanner의 핵심 기능을 무료로 체험</p>
-                            <p class="text-rose-500 text-sm font-medium mb-3">카드 등록 불필요 · 자동 결제 없음</p>
-                            <p class="text-4xl font-extrabold text-slate-900 mb-1 tracking-tight">무료</p>
-                            <p class="text-slate-400 text-sm">1개월 무료 체험</p>
+                        <div class="text-center mb-6">
+                            <p class="inline-flex text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full mb-3">동시접속 1대</p>
+                            <h2 class="text-2xl font-bold text-slate-900 mb-2">베이직</h2>
+                            <p class="text-slate-500 text-sm mb-5">단독 PC 매장을 위한 기본 플랜</p>
+                            <p class="text-4xl font-extrabold text-slate-900 mb-1 tracking-tight">월 9,900원</p>
+                            <p class="text-slate-400 text-sm mb-1">VAT 포함</p>
+                            <p id="basic-total" class="text-blue-600 font-bold text-sm">1개월 정기권 9,900원</p>
                         </div>
-                        <button type="button" onclick="selectPlan('free')" class="w-full border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-bold py-3.5 rounded-xl transition-colors mb-2 text-center">
-                            무료 라이선스 받기
+                        <button type="button" onclick="selectPlan('basic')" class="w-full border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-bold py-3.5 rounded-xl transition-colors mb-2">
+                            베이직 정기권 결제
                         </button>
-                        <p class="text-center text-sm text-slate-500 mb-8 flex items-center justify-center gap-1.5">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-600" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            로그인 후 플랜 선택
-                        </p>
+                        <p class="text-center text-sm text-slate-500 mb-8">로그인 후 선택한 기간으로 결제</p>
                         <ul class="space-y-3 text-slate-700 text-sm mt-auto">
+                            <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>동시접속 1대</li>
                             <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>최적플랜 자동추천</li>
                             <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>단말기 스펙 비교</li>
-                            <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>모바일,홈상품 컨설팅</li>
+                            <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>모바일·홈상품 컨설팅</li>
                             <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>통합 양식지 자료실</li>
-                            <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>자동 서식지 작성</li>
                             <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>기술 지원</li>
                         </ul>
                     </div>
 
-                    <!-- 베이직 -->
                     <div class="pricing-card pricing-card-featured rounded-3xl border-2 border-blue-600 p-8 flex flex-col reveal reveal-delay-1">
-                        <div class="text-center mb-8">
-                            <h2 class="text-2xl font-bold text-slate-900 mb-2">베이직</h2>
-                            <p class="text-slate-500 text-sm mb-4">월 9900원으로 시작하는 스마트한 컨설팅</p>
-                            <p class="text-sm mb-3">
-                                <span class="text-slate-400 line-through">월 15,000원</span>
-                                <span class="text-rose-500 font-medium ml-2">34% 할인</span>
+                        <div class="text-center mb-6">
+                            <p class="inline-flex text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full mb-3">동시접속 3대 · 20% 할인</p>
+                            <h2 class="text-2xl font-bold text-slate-900 mb-2">프로</h2>
+                            <p class="text-slate-500 text-sm mb-4">다인 매장을 위한 확장 플랜</p>
+                            <p class="text-sm mb-2">
+                                <span class="text-slate-400 line-through">월 29,625원</span>
+                                <span class="text-rose-500 font-medium ml-2">20% 할인</span>
                             </p>
-                            <p class="text-4xl font-extrabold text-slate-900 mb-1 tracking-tight">월 9,900원</p>
-                            <p class="text-slate-400 text-sm">118,800원 / 1년 (VAT 포함)</p>
+                            <p class="text-4xl font-extrabold text-slate-900 mb-1 tracking-tight">월 23,700원</p>
+                            <p class="text-slate-400 text-sm mb-1">VAT 포함</p>
+                            <p id="pro-total" class="text-blue-600 font-bold text-sm">1개월 정기권 23,700원</p>
                         </div>
-                        <button type="button" onclick="selectPlan('basic')" class="w-full border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-bold py-3.5 rounded-xl transition-colors mb-2">
-                            베이직 라이선스 구매
+                        <button type="button" onclick="selectPlan('pro')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl transition-colors mb-2">
+                            프로 정기권 결제
                         </button>
-                        <p class="text-center text-sm text-slate-500 mb-8 flex items-center justify-center gap-1.5">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
-                            로그인 후 플랜 선택
-                        </p>
+                        <p class="text-center text-sm text-slate-500 mb-8">로그인 후 선택한 기간으로 결제</p>
                         <ul class="space-y-3 text-slate-700 text-sm mt-auto">
+                            <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>동시접속 3대</li>
                             <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>최적플랜 자동추천</li>
                             <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>단말기 스펙 비교</li>
-                            <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>모바일,홈상품 컨설팅</li>
+                            <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>모바일·홈상품 컨설팅</li>
                             <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>통합 양식지 자료실</li>
-                            <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>자동 서식지 작성</li>
                             <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>우선 기술 지원</li>
                         </ul>
                     </div>
                 </div>
+
+                <p class="text-center text-sm text-slate-400 mt-10 reveal">
+                    선택한 기간만큼 한 번에 결제되는 정기권입니다. 실제 결제 연동은 준비 중이며, 로그인 후 선택 내용을 확인할 수 있습니다.
+                </p>
             </div>
         </section>
     </main>
@@ -285,14 +314,14 @@
             </div>
             <p class="mb-5 text-slate-500">ARA Solution © 2026. All rights reserved.</p>
             <div class="flex justify-center gap-6 text-sm">
-                <a href="#" class="hover:text-white transition-colors">이용약관</a>
-                <a href="#" class="hover:text-white transition-colors">개인정보처리방침</a>
+                <a href="terms.html" class="hover:text-white transition-colors">이용약관</a>
+                <a href="privacy.html" class="hover:text-white transition-colors">개인정보처리방침</a>
                 <a href="#" class="hover:text-white transition-colors">라이선스 문의</a>
             </div>
         </div>
     </footer>
 
-    <!-- 베이직 라이선스 준비중 모달 -->
+    <!-- 결제 준비중 모달 -->
     <div id="coming-soon-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
         <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm cursor-pointer" onclick="closeComingSoonModal()"></div>
         <div id="coming-soon-content" class="bg-white w-full max-w-sm mx-4 p-8 rounded-[2rem] soft-shadow-lg relative z-10 modal-enter text-center">
@@ -333,14 +362,50 @@
             }, 300);
         };
 
-        window.selectPlan = async function selectPlan(plan) {
-            if (!(await AraAuth.requireLogin({ next: 'pricing.html', plan }))) return;
+        const PLANS = {
+            basic: { monthly: 9900, label: '베이직' },
+            pro: { monthly: 23700, label: '프로' },
+        };
 
-            if (plan === 'free') {
-                location.href = 'mypage.html';
-                return;
+        let selectedMonths = 1;
+
+        function formatWon(n) {
+            return n.toLocaleString('ko-KR') + '원';
+        }
+
+        function updateTotals() {
+            const basicEl = document.getElementById('basic-total');
+            const proEl = document.getElementById('pro-total');
+            if (basicEl) {
+                basicEl.textContent = selectedMonths + '개월 정기권 ' + formatWon(PLANS.basic.monthly * selectedMonths);
             }
-            if (plan === 'basic') {
+            if (proEl) {
+                proEl.textContent = selectedMonths + '개월 정기권 ' + formatWon(PLANS.pro.monthly * selectedMonths);
+            }
+        }
+
+        document.querySelectorAll('#period-selector .period-chip').forEach((chip) => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('#period-selector .period-chip').forEach((c) => c.classList.remove('is-active'));
+                chip.classList.add('is-active');
+                selectedMonths = Number(chip.dataset.months) || 1;
+                updateTotals();
+            });
+        });
+
+        updateTotals();
+
+        window.selectPlan = async function selectPlan(plan) {
+            const next = 'pricing.html?plan=' + encodeURIComponent(plan) + '&months=' + selectedMonths;
+            if (!(await AraAuth.requireLogin({ next, plan }))) return;
+
+            if (plan === 'basic' || plan === 'pro') {
+                const planLabel = PLANS[plan]?.label || plan;
+                const total = formatWon((PLANS[plan]?.monthly || 0) * selectedMonths);
+                const msg = document.querySelector('#coming-soon-modal p.text-slate-500');
+                if (msg) {
+                    msg.textContent = planLabel + ' ' + selectedMonths + '개월 정기권(' + total + ') 결제는 추후 업데이트 예정입니다.';
+                }
                 openComingSoonModal();
             }
         };

@@ -1,10 +1,9 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const SUPABASE_URL = 'https://xtbhjjxdiqhfcdawxbtd.supabase.co';
-/* 공개 anon(publishable) 키. service_role 은 브라우저에 넣지 않는다. */
-const SUPABASE_ANON_KEY = 'sb_publishable_V7eO89b48hqwvcX1_yMFow_nEic5sF7';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_V7eO89b48hqwvcX1_yMFow_nEic5sF7';
 
-export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 let currentSession = null;
 let readyPromise = null;
