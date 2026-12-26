@@ -106,30 +106,29 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-weight: 700;
+            font-weight: 500;
             font-size: 0.875rem;
             line-height: 1.25rem;
-            padding: 0.55rem 1rem;
+            padding: 0.5rem 0.7rem;
             border-radius: 9999px;
-            border: 1.5px solid #cbd5e1;
-            color: #334155;
-            background: #fff;
+            border: 0;
+            color: #64748b;
+            background: transparent;
         }
 
         .nav-auth-btn:hover {
-            border-color: #2563eb;
             color: #2563eb;
         }
 
-        .nav-auth-btn-primary {
+        .nav-auth-btn-primary,
+        .nav-auth-btn-primary:hover {
             border-color: transparent;
-            background: #0f172a;
-            color: #fff;
+            background: transparent;
+            color: #64748b;
         }
 
         .nav-auth-btn-primary:hover {
-            background: #1e293b;
-            color: #fff;
+            color: #2563eb;
         }
 
         .soft-shadow {
@@ -326,9 +325,6 @@
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
                         PC버전 무료 다운로드
                     </a>
-                    <a href="pricing.html" class="w-full sm:w-auto bg-white/90 hover:bg-white text-slate-700 font-bold text-lg px-8 py-4 rounded-2xl border border-slate-200/90 soft-shadow transition-colors active:scale-95 text-center">
-                        매장 라이선스 등록
-                    </a>
                 </div>
                 <p class="text-sm text-slate-400 mt-5 tracking-wide">Windows 10/11 전용 독립형(Local) 프로그램</p>
             </div>
@@ -357,7 +353,6 @@
             <div class="flex justify-center gap-6 text-sm">
                 <a href="terms.html" class="hover:text-white transition-colors">이용약관</a>
                 <a href="privacy.html" class="hover:text-white transition-colors">개인정보처리방침</a>
-                <a href="#" class="hover:text-white transition-colors">라이선스 문의</a>
             </div>
         </div>
     </footer>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth loading-fonts">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>홈 미리보기 - 아라플래너</title>
+    <link rel="icon" type="image/png" href="assets/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/brand-mark.png">
+    <link rel="stylesheet" href="fonts/brand-fonts.css">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=optional">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/page-transitions.css">
+    <script src="js/page-transitions.js"></script>
+    <style>
+        html.loading-fonts body { visibility: hidden; }
+        html:not(.loading-fonts) body { visibility: visible; }
+
+        body {
+            font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            color: #334155;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+            overflow-x: hidden;
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(ellipse 80% 50% at 10% -10%, rgba(37, 99, 235, 0.09), transparent 55%),
+                radial-gradient(ellipse 60% 40% at 100% 0%, rgba(14, 165, 233, 0.07), transparent 50%),
+                linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+            background-attachment: fixed;
+        }
+
+        .brand-name {
+            font-family: 'Outfit', 'Pretendard', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            line-height: 1.75rem;
+            letter-spacing: -0.03em;
+        }
+
+        .nav-link {
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            line-height: 1.25rem;
+            color: #64748b;
+        }
+
+        .nav-link:hover { color: #2563eb; }
+
+        .nav-download-btn {
+            background-color: #2563eb;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+            padding: 0.625rem 1.25rem;
+            border-radius: 9999px;
+            box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.45);
+        }
+
+        .nav-download-btn:hover {
+            background-color: #1d4ed8;
+            color: #fff;
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(16px) saturate(1.4);
+            -webkit-backdrop-filter: blur(16px) saturate(1.4);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+        }
+
+        .soft-shadow {
+            box-shadow:
+                0 1px 2px rgba(15, 23, 42, 0.04),
+                0 12px 40px -12px rgba(15, 23, 42, 0.12);
+        }
+
+        .soft-shadow-lg {
+            box-shadow:
+                0 2px 4px rgba(15, 23, 42, 0.04),
+                0 24px 48px -16px rgba(15, 23, 42, 0.18);
+        }
+
+        .hero-badge {
+            background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
+            border: 1px solid rgba(59, 130, 246, 0.22);
+        }
+
+        .hero-cta-primary {
+            background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+            box-shadow:
+                0 1px 0 rgba(255, 255, 255, 0.2) inset,
+                0 12px 28px -8px rgba(37, 99, 235, 0.5);
+        }
+
+        .hero-cta-primary:hover {
+            background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+        }
+
+        .mockup-glow {
+            background: radial-gradient(ellipse at 50% 40%, rgba(59, 130, 246, 0.28), transparent 70%);
+        }
+
+        .mockup-frame {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(226, 232, 240, 0.95);
+        }
+
+        .feature-media {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            background: #0f172a;
+        }
+
+        .feature-media img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            object-position: left top;
+        }
+
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+        }
+
+        .pricing-card-featured {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+            box-shadow:
+                0 0 0 1px rgba(37, 99, 235, 0.15),
+                0 20px 44px -16px rgba(37, 99, 235, 0.28);
+        }
+
+        .period-chip {
+            min-width: 4.5rem;
+            padding: 0.7rem 1rem;
+            border-radius: 9999px;
+            border: 1.5px solid #e2e8f0;
+            background: #fff;
+            color: #64748b;
+            font-size: 0.875rem;
+            font-weight: 700;
+        }
+
+        .period-chip.is-active {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #fff;
+            box-shadow: 0 8px 20px -10px rgba(37, 99, 235, 0.65);
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: #2563eb;
+        }
+
+        .feature-check {
+            background: linear-gradient(145deg, #3b82f6, #1d4ed8);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mobile-menu {
+            display: none;
+        }
+
+        .mobile-menu.is-open {
+            display: block;
+        }
+
+        @media (min-width: 768px) {
+            .mobile-menu,
+            .mobile-menu.is-open {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+    </style>
+    <script>
+        (function () {
+            function ready() { document.documentElement.classList.remove('loading-fonts'); }
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(ready);
+            }
+            setTimeout(ready, 150);
+        })();
+    </script>
+</head>
+<body class="antialiased flex flex-col min-h-screen relative">
+    <div class="bg-blue-700 text-white text-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <p>미리보기입니다. 현재 공개 홈은 그대로입니다.</p>
+            <a href="index.html" class="font-semibold underline underline-offset-2 hover:text-blue-100">현재 홈 보기</a>
+        </div>
+    </div>
+
+    <header class="sticky top-0 glass-header z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <a href="preview-home.html" class="flex items-center gap-2 shrink-0">
+                <img src="assets/brand-mark.png" alt="" class="w-8 h-8">
+                <span class="brand-name text-slate-900">아라플래너</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-1 text-slate-500" aria-label="주요 메뉴">
+                <a href="strongpoint.html" class="nav-link">핵심 차별점</a>
+                <a href="pricing.html" class="nav-link">요금제</a>
+                <a href="community.html" class="nav-link">커뮤니티</a>
+                <a href="support.html" class="nav-link">문의</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <div id="auth-actions" class="hidden sm:flex items-center gap-2">
+                    <a href="login.html" class="nav-auth-btn">로그인</a>
+                    <a href="signup.html" class="nav-auth-btn nav-auth-btn-primary">회원가입</a>
+                </div>
+                <a href="download.html" class="nav-download-btn hidden sm:inline-flex">다운로드</a>
+                <button type="button" id="menu-toggle" class="md:hidden inline-flex items-center justify-center px-3.5 py-2 rounded-full border border-slate-300 bg-white text-sm font-bold text-slate-800" aria-expanded="false" aria-controls="mobile-menu">메뉴</button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="mobile-menu md:hidden border-t border-slate-200/80 bg-white/95">
+            <nav class="max-w-6xl mx-auto px-4 py-3 flex flex-col" aria-label="모바일 메뉴">
+                <a href="strongpoint.html" class="px-3 py-3 text-slate-700 font-medium">핵심 차별점</a>
+                <a href="pricing.html" class="px-3 py-3 text-slate-700 font-medium">요금제</a>
+                <a href="community.html" class="px-3 py-3 text-slate-700 font-medium">커뮤니티</a>
+                <a href="support.html" class="px-3 py-3 text-slate-700 font-medium">문의</a>
+                <a href="login.html" class="px-3 py-3 text-slate-700 font-medium">로그인</a>
+                <a href="signup.html" class="px-3 py-3 text-slate-700 font-medium">회원가입</a>
+                <a href="download.html" class="mx-3 mt-2 mb-1 inline-flex justify-center nav-download-btn">다운로드</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1">
+        <section class="pt-10 pb-16 md:pt-16 md:pb-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 items-center gap-10 md:gap-12">
+                <div class="text-center md:text-left reveal is-visible">
+                    <div class="hero-badge inline-flex items-center gap-2 text-blue-800 text-xs font-bold px-3.5 py-1.5 rounded-full mb-6">
+                        <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                        20년 현장 노하우의 결정체
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight mb-6 tracking-tight">
+                        단 한 장으로 끝내는
+                        <span class="block text-blue-600 mt-3">고객 맞춤 컨설팅</span>
+                    </h1>
+                    <p class="text-lg text-slate-500 mb-8 max-w-xl mx-auto md:mx-0 leading-relaxed">
+                        SKT, KT, LGU+ 요금제부터 단말기 스펙, 결합·카드 할인까지.
+                        휴대폰 매장 상담에 맞춰 설계한 설치형 플래너입니다.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center gap-3 justify-center md:justify-start">
+                        <a href="download.html" class="hero-cta-primary w-full sm:w-auto text-white font-bold text-lg px-8 py-4 rounded-2xl text-center">PC버전 다운로드</a>
+                        <a href="#pricing-preview" class="w-full sm:w-auto bg-white hover:bg-slate-50 text-slate-700 font-bold text-lg px-8 py-4 rounded-2xl border border-slate-200 soft-shadow text-center">요금제 확인</a>
+                    </div>
+                    <p class="text-sm text-slate-400 mt-5">Windows 10/11 설치형 · 인터넷이 끊겨도 상담 가능</p>
+                </div>
+
+                <div class="w-full relative reveal is-visible">
+                    <div class="absolute inset-0 mockup-glow -z-10 blur-2xl opacity-90"></div>
+                    <div class="mockup-frame p-2 rounded-[1.5rem] soft-shadow-lg overflow-hidden">
+                        <img src="assets/index-hero.png" alt="아라플래너 시작 화면. 요금제, 기기, 할인을 한 번에 설계합니다." class="w-full h-auto rounded-[1.15rem]">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-white/70 border-y border-slate-200/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <p class="section-label mb-3 reveal">핵심 기능</p>
+                <h2 class="text-3xl font-extrabold text-slate-900 mb-10 tracking-tight reveal">상담사가 바로 쓸 수 있는 화면</h2>
+                <div class="grid sm:grid-cols-2 gap-5">
+                    <article class="feature-card rounded-3xl p-6 soft-shadow reveal">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">한 장 컨설팅</h3>
+                        <p class="text-slate-500 leading-relaxed">꼭 필요한 정보만 한 페이지로 정리하고, 개통 조건 요금과 실제 사용 요금을 함께 비교합니다.</p>
+                    </article>
+                    <article class="feature-card rounded-3xl p-6 soft-shadow reveal">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">고객 맞춤 설계</h3>
+                        <p class="text-slate-500 leading-relaxed">나이, 사용량, 선호 구독 서비스를 바탕으로 요금 절약 조합을 추천합니다.</p>
+                    </article>
+                    <article class="feature-card rounded-3xl p-6 soft-shadow reveal">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">로컬 구동</h3>
+                        <p class="text-slate-500 leading-relaxed">매장 PC 설치형입니다. 서버 점검이나 인터넷 장애에도 상담을 이어갈 수 있습니다.</p>
+                    </article>
+                    <article class="feature-card rounded-3xl p-6 soft-shadow reveal">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">양식지 자료실</h3>
+                        <p class="text-slate-500 leading-relaxed">상담 내용으로 계약서를 작성하고, 통신사별 양식을 한곳에서 찾아 출력합니다.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <p class="section-label mb-3 reveal">제품 화면</p>
+                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-10">
+                    <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight reveal">실제 상담 흐름을 그대로</h2>
+                    <a href="strongpoint.html" class="text-blue-600 font-semibold hover:text-blue-700 reveal">핵심 차별점 자세히 보기</a>
+                </div>
+                <div class="grid md:grid-cols-3 gap-5">
+                    <figure class="feature-card rounded-3xl p-3 soft-shadow reveal">
+                        <div class="feature-media">
+                            <img src="assets/strongpoint-consulting.png" alt="휴대폰 요금과 사용 요금을 한 화면에서 설계하는 상담 화면">
+                        </div>
+                        <figcaption class="px-3 pt-4 pb-2">
+                            <p class="font-bold text-slate-900">휴대폰 요금 설계</p>
+                            <p class="text-sm text-slate-500 mt-1">기기할인과 월 이용료를 한 장에서 비교합니다.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="feature-card rounded-3xl p-3 soft-shadow reveal">
+                        <div class="feature-media">
+                            <img src="assets/strongpoint-plan-design.png" alt="현재 요금제와 구독 서비스를 진단하는 화면">
+                        </div>
+                        <figcaption class="px-3 pt-4 pb-2">
+                            <p class="font-bold text-slate-900">요금 진단</p>
+                            <p class="text-sm text-slate-500 mt-1">지금 쓰는 요금제와 구독을 기준으로 절약 조합을 찾습니다.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="feature-card rounded-3xl p-3 soft-shadow reveal">
+                        <div class="feature-media">
+                            <img src="assets/strongpoint-forms.png" alt="통신사별 양식을 검색하고 출력하는 양식지 자료실 화면">
+                        </div>
+                        <figcaption class="px-3 pt-4 pb-2">
+                            <p class="font-bold text-slate-900">양식지 종합 모음</p>
+                            <p class="text-sm text-slate-500 mt-1">신규가입·번호이동 양식을 바로 찾아 출력합니다.</p>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing-preview" class="py-16 bg-white/70 border-y border-slate-200/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <p class="section-label text-center mb-3 reveal">요금제</p>
+                <h2 class="text-3xl font-extrabold text-slate-900 text-center tracking-tight mb-3 reveal">매장 규모에 맞는 정기권</h2>
+                <p class="text-slate-500 text-center mb-8 reveal">베이직·프로 플랜을 1·3·6·12개월 단위로 결제하세요</p>
+
+                <div class="flex flex-wrap items-center justify-center gap-2 mb-10 reveal" id="period-selector" role="radiogroup" aria-label="정기권 기간">
+                    <button type="button" class="period-chip is-active" data-months="1">1개월</button>
+                    <button type="button" class="period-chip" data-months="3">3개월</button>
+                    <button type="button" class="period-chip" data-months="6">6개월</button>
+                    <button type="button" class="period-chip" data-months="12">12개월</button>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                    <article class="pricing-card rounded-3xl border border-slate-200 p-8 soft-shadow flex flex-col reveal">
+                        <p class="inline-flex self-center text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full mb-3">동시접속 1대</p>
+                        <h3 class="text-2xl font-bold text-slate-900 text-center mb-2">베이직</h3>
+                        <p class="text-slate-500 text-sm text-center mb-5">단독 PC 매장을 위한 기본 플랜</p>
+                        <p class="text-4xl font-extrabold text-slate-900 text-center mb-1">월 9,900원</p>
+                        <p class="text-slate-400 text-sm text-center mb-1">VAT 포함</p>
+                        <p id="basic-total" class="text-blue-600 font-bold text-sm text-center mb-6">1개월 정기권 9,900원</p>
+                        <a href="pricing.html" class="w-full border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-bold py-3.5 rounded-xl text-center mb-6">베이직 정기권 보기</a>
+                        <ul class="space-y-3 text-slate-700 text-sm mt-auto">
+                            <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0 text-xs">✓</span>동시접속 1대</li>
+                            <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0 text-xs">✓</span>최적플랜 자동추천</li>
+                            <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0 text-xs">✓</span>단말기 스펙 비교</li>
+                            <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0 text-xs">✓</span>통합 양식지 자료실</li>
+                        </ul>
+                    </article>
+
+                    <article class="pricing-card pricing-card-featured rounded-3xl border-2 border-blue-600 p-8 flex flex-col reveal">
+                        <p class="inline-flex self-center text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full mb-3">동시접속 3대 · 20% 할인</p>
+                        <h3 class="text-2xl font-bold text-slate-900 text-center mb-2">프로</h3>
+                        <p class="text-slate-500 text-sm text-center mb-4">다인 매장을 위한 확장 플랜</p>
+                        <p class="text-sm text-center mb-2">
+                            <span class="text-slate-400 line-through">월 29,625원</span>
+                            <span class="text-rose-500 font-medium ml-2">20% 할인</span>
+                        </p>
+                        <p class="text-4xl font-extrabold text-slate-900 text-center mb-1">월 23,700원</p>
+                        <p class="text-slate-400 text-sm text-center mb-1">VAT 포함</p>
+                        <p id="pro-total" class="text-blue-600 font-bold text-sm text-center mb-6">1개월 정기권 23,700원</p>
+                        <a href="pricing.html" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl text-center mb-6">프로 정기권 보기</a>
+                        <ul class="space-y-3 text-slate-700 text-sm mt-auto">
+                            <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0 text-xs">✓</span>동시접속 3대</li>
+                            <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0 text-xs">✓</span>최적플랜 자동추천</li>
+                            <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0 text-xs">✓</span>통합 양식지 자료실</li>
+                            <li class="flex items-center gap-2.5"><span class="feature-check w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0 text-xs">✓</span>우선 기술 지원</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <p class="section-label mb-3 reveal">매장 운영</p>
+                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight mb-10 reveal">현장에서 바로 쓰는 조건</h2>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="feature-card rounded-2xl p-5 soft-shadow reveal">
+                        <p class="text-2xl font-extrabold text-slate-900 mb-1">20년</p>
+                        <p class="text-sm text-slate-500">현장 영업 경험으로 설계</p>
+                    </div>
+                    <div class="feature-card rounded-2xl p-5 soft-shadow reveal">
+                        <p class="text-2xl font-extrabold text-slate-900 mb-1">3사</p>
+                        <p class="text-sm text-slate-500">SKT, KT, LGU+ 상담 지원</p>
+                    </div>
+                    <div class="feature-card rounded-2xl p-5 soft-shadow reveal">
+                        <p class="text-2xl font-extrabold text-slate-900 mb-1">설치형</p>
+                        <p class="text-sm text-slate-500">Windows 10/11 로컬 구동</p>
+                    </div>
+                    <div class="feature-card rounded-2xl p-5 soft-shadow reveal">
+                        <p class="text-2xl font-extrabold text-slate-900 mb-1">지원</p>
+                        <p class="text-sm text-slate-500">031-405-9570 문의 가능</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pb-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="rounded-[2rem] bg-blue-600 text-white px-6 py-10 md:px-12 md:py-12 text-center reveal">
+                    <h2 class="text-3xl font-extrabold tracking-tight mb-6">매장 PC에 바로 설치해 상담을 시작하세요</h2>
+                    <div class="flex flex-col sm:flex-row justify-center gap-3">
+                        <a href="download.html" class="bg-white text-blue-700 font-bold px-8 py-3.5 rounded-2xl">PC버전 다운로드</a>
+                        <a href="support.html" class="border border-white/70 text-white font-bold px-8 py-3.5 rounded-2xl">문의하기</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-950 text-slate-400 py-14 text-center border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-sm leading-relaxed mb-5 space-y-1">
+                <p class="text-slate-200 font-medium tracking-wide">아라텔레콤</p>
+                <p>대표자 : 윤승만 | 사업자등록번호 : 495-06-03207</p>
+                <p>경기도 안산시 단원구 화랑로 130, 상가 1동 121호 (원곡동, 초지역메이져푸르지오 에코단지)</p>
+                <p>E-mail : aratelecom@naver.com | Tel : 031-405-9570</p>
+            </div>
+            <p class="mb-5 text-slate-500">ARA Solution © 2026. All rights reserved.</p>
+            <div class="flex justify-center gap-6 text-sm">
+                <a href="terms.html" class="hover:text-white transition-colors">이용약관</a>
+                <a href="privacy.html" class="hover:text-white transition-colors">개인정보처리방침</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var toggle = document.getElementById('menu-toggle');
+            var menu = document.getElementById('mobile-menu');
+            if (toggle && menu) {
+                toggle.addEventListener('click', function () {
+                    var open = menu.classList.toggle('is-open');
+                    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                    toggle.textContent = open ? '닫기' : '메뉴';
+                });
+            }
+
+            var chips = document.querySelectorAll('#period-selector .period-chip');
+            var basic = document.getElementById('basic-total');
+            var pro = document.getElementById('pro-total');
+            function formatWon(n) {
+                return n.toLocaleString('ko-KR') + '원';
+            }
+            chips.forEach(function (chip) {
+                chip.addEventListener('click', function () {
+                    chips.forEach(function (c) { c.classList.remove('is-active'); });
+                    chip.classList.add('is-active');
+                    var months = Number(chip.getAttribute('data-months'));
+                    if (basic) basic.textContent = months + '개월 정기권 ' + formatWon(9900 * months);
+                    if (pro) pro.textContent = months + '개월 정기권 ' + formatWon(23700 * months);
+                });
+            });
+        })();
+    </script>
+    <script type="module" src="js/nav-auth.js"></script>
+</body>
+</html>

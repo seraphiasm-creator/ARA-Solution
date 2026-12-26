@@ -35,30 +35,29 @@ html.pt-exiting body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-weight: 700;
+    font-weight: 500;
     font-size: 0.875rem;
     line-height: 1.25rem;
-    padding: 0.55rem 1rem;
+    padding: 0.5rem 0.7rem;
     border-radius: 9999px;
-    border: 1.5px solid #cbd5e1;
-    color: #334155;
-    background: #fff;
+    border: 0;
+    color: #64748b;
+    background: transparent;
 }
 
 .nav-auth-btn:hover {
-    border-color: #2563eb;
     color: #2563eb;
 }
 
-.nav-auth-btn-primary {
+.nav-auth-btn-primary,
+.nav-auth-btn-primary:hover {
     border-color: transparent;
-    background: #0f172a;
-    color: #fff;
+    background: transparent;
+    color: #64748b;
 }
 
 .nav-auth-btn-primary:hover {
-    background: #1e293b;
-    color: #fff;
+    color: #2563eb;
 }
 
 .page-enter {
